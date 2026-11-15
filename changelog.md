@@ -1,2 +1,3 @@
-- Fixed shield breaker not disabling modded shields
-- Made registrants iterable
+- Re-added Trinkets compat, utilizing [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by PatBox in versions above 1.21.1!
+- Added `StatRegistrant`
+- Made `TagBuilder`'s `registerLang` method use `FabricTagKey#getTranslationKey`, rather than just assembling the String :sob:

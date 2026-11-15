@@ -34,13 +34,7 @@ public class TagBuilder<T> implements IdContained {
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.tagKeys.forEach(tagKey -> {
             Identifier tagId = tagKey.location();
-            //? if > 1.21.10 {
-            String prefix = this.resourceKey.identifier().getPath();
-            //? } else {
-            /*String prefix = this.resourceKey.location().getPath();
-             *///? }
-            String key = "tag." + prefix + "." + tagId.getNamespace() + "." + tagId.getPath();
-            builder.add(key, MiscUtils.formatString(tagId.getPath()));
+            builder.add(tagKey.getTranslationKey(), MiscUtils.formatString(tagId.getPath()));
         });
     }
 

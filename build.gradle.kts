@@ -52,6 +52,8 @@ dependencies {
 
     modImplementation("org.ladysnake.cardinal-components-api:cardinal-components-base:${property("deps.cca")}")
     modImplementation("org.ladysnake.cardinal-components-api:cardinal-components-entity:${property("deps.cca")}")
+
+    modCompileOnly("maven.modrinth:${property("deps.trinkets_slug")}:${property("deps.trinkets")}")
 }
 
 val accessWidener = when {

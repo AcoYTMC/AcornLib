@@ -45,6 +45,7 @@
         "compat.modmenu.DescriptionListWidgetMixin",
         "compat.modmenu.ModListEntryMixin",
         "compat.modmenu.ModsScreenMixin",
+        "compat.trinkets.HatTrinketMixin",
         "event.GuiMixin",
         "event.ItemStackMixin",
         "event.SpinAttackEffectLayerMixin"

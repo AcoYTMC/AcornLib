@@ -56,7 +56,7 @@ public class BlockRegistrant extends RegistrantBase<Block> {
         return block;
     }
 
-    //~ if > 26.1.2 ' Block ' -> 'WrappedBlock<Block>'
+    //~ if > 26.1.2 ' Block ' -> ' WrappedBlock<Block> '
     public WrappedBlock<Block> registerWithItem(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         Block block = this.register(name, factory, properties);
         Items.registerItem(ResourceKey.create(Registries.ITEM, this.id(name)), itemSettings -> new BlockItem(block, itemSettings), new Item.Properties().useBlockDescriptionPrefix());
@@ -64,7 +64,7 @@ public class BlockRegistrant extends RegistrantBase<Block> {
         return new WrappedBlock<>(block);
     }
 
-    //~ if > 26.1.2 ' Block ' -> 'WrappedBlock<Block>'
+    //~ if > 26.1.2 ' Block ' -> ' WrappedBlock<Block> '
     public WrappedBlock<Block> registerWithItem(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties, BiFunction<Block, Item.Properties, Item> itemFactory) {
         Block block = this.register(name, blockFactory, properties);
         Items.registerItem(ResourceKey.create(Registries.ITEM, this.id(name)), itemSettings -> itemFactory.apply(block, itemSettings), new Item.Properties());

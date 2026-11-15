@@ -2,7 +2,7 @@
 mod.id = "acornlib"
 mod.name = "AcornLib"
 mod.group = "net.acoyt.acornlib"
-mod.version = "1.1.0"
+mod.version = "1.1.1"
 
 deps.fabric_loader = "0.19.3"
 loomx.loom_version = "1.17-SNAPSHOT"
@@ -16,6 +16,8 @@ deps.fabric_api = "0.116.17+1.21.1"
 deps.modmenu = "11.0.5"
 deps.midnightlib = "1.10.0+1.21.1-fabric"
 deps.cca = "6.1.3"
+deps.trinkets_slug = "trinkets"
+deps.trinkets = "3.10.0"
 
 ["1.21.11"]
 mod.mc_compat = "1.21.11"
@@ -26,6 +28,8 @@ deps.fabric_api = "0.141.6+1.21.11"
 deps.modmenu = "17.0.1"
 deps.midnightlib = "1.10.0+1.21.11-fabric"
 deps.cca = "7.3.2"
+deps.trinkets_slug = "trinkets-updated"
+deps.trinkets = "3.11.0-beta.2+1.21.11"
 
 ["26.1.x"]
 mod.mc_compat = "26.1.2"
@@ -36,6 +40,8 @@ deps.fabric_api = "0.155.3+26.1.2"
 deps.modmenu = "18.0.2"
 deps.midnightlib = "1.9.3+26.1-fabric"
 deps.cca = "8.0.1"
+deps.trinkets_slug = "trinkets-updated"
+deps.trinkets = "4.0.1+26.1"
 
 ["26.3"]
 mod.mc_compat = "26.3"
@@ -46,3 +52,5 @@ deps.fabric_api = "0.163.0+26.3"
 deps.modmenu = "21.0.0"
 deps.midnightlib = "1.9.3+26.3-fabric"
 deps.cca = "8.0.1"
+deps.trinkets_slug = "trinkets-updated"
+deps.trinkets = "4.2.1+26.3"
