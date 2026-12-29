@@ -196,7 +196,7 @@ public class ParticleBuilder {
                 ExtraCodecs.ARGB_COLOR_CODEC.optionalFieldOf("color", 0xFFFFFF).forGetter(Data::color)
         ).apply(instance, Data::new));
 
-        public static final StreamCodec<ByteBuf, Data> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Data> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(CODEC);
     }
     //? } else {
     /*public record Data(ParticleOptions particle, Vec3 position,

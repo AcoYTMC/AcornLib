@@ -13,11 +13,14 @@ import net.minecraft.client.renderer.GameRenderer;
 import org.joml.Matrix4f;
 *///? }
 
-//? if > 1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+//? if > 26.3 {
+import net.minecraft.client.gui.GuiPipeline;
+import org.joml.Matrix3x2fStack;
+//? } else if > 1.21.5 {
+/*import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import org.joml.Matrix3x2fStack;
-//? }
+*///? }
 
 /**
  * @author AcoYT
@@ -25,9 +28,11 @@ import org.joml.Matrix3x2fStack;
 public class ScreenParticleBuilder {
     private int x;
     private int y;
-    //? if > 1.21.5 {
-    private RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
-     //? }
+    //? if > 26.3 {
+    private GuiPipeline pipeline = GuiPipeline.TEXTURED;
+    //? } else if > 1.21.5 {
+    /*private RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+     *///? }
     private Identifier texture;
     private float u = 0.0F;
     private float v = 0.0F;
@@ -54,12 +59,17 @@ public class ScreenParticleBuilder {
         return this;
     }
 
-    //? if > 1.21.5 {
-    public ScreenParticleBuilder pipeline(RenderPipeline pipeline) {
+    //? if > 26.3 {
+    public ScreenParticleBuilder pipeline(GuiPipeline pipeline) {
         this.pipeline = pipeline;
         return this;
     }
-    //? }
+    //? } else if > 1.21.5 {
+    /*public ScreenParticleBuilder pipeline(RenderPipeline pipeline) {
+        this.pipeline = pipeline;
+        return this;
+    }
+    *///? }
 
     public ScreenParticleBuilder texture(Identifier texture) {
         this.texture = texture;

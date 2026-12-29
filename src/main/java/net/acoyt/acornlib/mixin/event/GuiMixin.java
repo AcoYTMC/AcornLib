@@ -33,7 +33,11 @@ public abstract class GuiMixin {
                     target = "Lnet/minecraft/client/player/LocalPlayer;getTicksFrozen()I"
             )
     )
-    private void acornlib$miscOverlaysEvent(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$miscOverlaysEvent(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+//    private void acornlib$miscOverlaysEvent(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? }
         Optional<Identifier> overlayTexture = RenderOverlayEvent.EVENT.invoker().getOverlay(getCameraPlayer());
         overlayTexture.ifPresent(tex -> this.extractTextureOverlay(graphics, tex, 1.0F));
     }

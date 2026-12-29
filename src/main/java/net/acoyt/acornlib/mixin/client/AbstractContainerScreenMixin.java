@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.acoyt.acornlib.impl.index.AcornDataComponents;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -21,7 +22,12 @@ import net.minecraft.client.input.KeyEvent;
  */
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin extends Screen {
-    @Shadow @Nullable protected Slot hoveredSlot;
+    //? if > 26.3 {
+    @Shadow protected abstract SlotWidget getHoveredSlot();
+    //? } else {
+    /*@Shadow @Nullable protected Slot hoveredSlot;
+    *///? }
+
 
     protected AbstractContainerScreenMixin(Component title) {
         super(title);
@@ -37,7 +43,11 @@ public abstract class AbstractContainerScreenMixin extends Screen {
             )
     )
     private boolean acornlib$cancelDrop(KeyMapping instance, KeyEvent event, Operation<Boolean> original) {
-        return original.call(instance, event) && !this.hoveredSlot.getItem().has(AcornDataComponents.UNDROPPABLE);
+        //? if > 26.3 {
+        return original.call(instance, event) && !this.getHoveredSlot().slot().getItem().has(AcornDataComponents.UNDROPPABLE);
+        //? } else {
+        /*return original.call(instance, event) && !this.hoveredSlot.getItem().has(AcornDataComponents.UNDROPPABLE);
+        *///? }
     }
     //? } else {
     /*@WrapOperation(

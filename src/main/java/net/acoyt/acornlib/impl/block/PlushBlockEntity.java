@@ -35,7 +35,7 @@ public class PlushBlockEntity extends BlockEntity {
         if (level == null) return;
 
         if (squish > 0) {
-            squish = Mth.clamp(squish /= 3.0, 0.0, squish);
+            squish = Math.clamp(squish /= 3.0, 0.0, squish);
             if (squish == 0.0) {
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
             }

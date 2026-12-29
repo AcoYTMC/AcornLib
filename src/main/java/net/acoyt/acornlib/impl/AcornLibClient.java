@@ -21,8 +21,11 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
 
 //? if > 1.21.11 {
 //? }
@@ -47,7 +50,7 @@ public class AcornLibClient implements ClientModInitializer {
         //HeldItemPredicate.init();
 
         // Initialization
-        BlockEntityRenderers.register(AcornBlockEntities.PLUSH, PlushBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, AcornBlockEntities.PLUSH, PlushBlockEntityRenderer::new);
 
         ParticleProviderRegistry.getInstance().register(AcornParticles.PURPLE_SWEEP, SweepAttackParticle.Provider::new);
         ParticleProviderRegistry.getInstance().register(AcornParticles.MAGENTA_SWEEP, SweepAttackParticle.Provider::new);

@@ -6,8 +6,9 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.CommandNode;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+//? if > 26.3
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.server.commands.ExecuteCommand;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,14 +38,17 @@ public abstract class ExecuteCommandMixin {
             ArgumentBuilder<CommandSourceStack, ?> original,
             CommandNode<CommandSourceStack> execute,
             LiteralArgumentBuilder<CommandSourceStack> parent,
-            boolean expected,
-            CommandBuildContext context
+            boolean expected
     ) {
         original.then(literal("mod")
                 .then(
                         addConditional(
                                 execute,
-                                argument("modId", StringArgumentType.string()),
+                                //? if > 26.3 {
+                                argument("modId", StringArgument.string()),
+                                //? } else {
+//                                argument("modId", StringArgumentType.string()),
+                                //? }
                                 expected,
                                 commandContext -> isModLoaded(StringArgumentType.getString(commandContext, "modId"))
                         )

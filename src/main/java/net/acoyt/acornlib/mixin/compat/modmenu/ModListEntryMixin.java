@@ -29,8 +29,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-//? if > 1.21.10 {
+//? if > 1.21.10 < 26.4 {
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
+*///? } else {
+import net.minecraft.client.gui.GuiPipeline;
 //? }
 
 /**
@@ -88,7 +91,11 @@ public abstract class ModListEntryMixin extends ObjectSelectionList.Entry<ModLis
 
     //~ if > 1.21.11 'renderContent' -> 'extractContent'
     @Inject(method = "extractContent", at = @At("TAIL"))
-    private void acornlib$modifyModNameColor(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$modifyModNameColor(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$modifyModNameColor(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta, CallbackInfo ci) {
+    *///? }
         int x = this.getX() + this.getXOffset();
         int y = this.getContentY() + this.getYOffset();
         int rowWidth = this.getContentWidth();
@@ -126,20 +133,25 @@ public abstract class ModListEntryMixin extends ObjectSelectionList.Entry<ModLis
                 if (st.contains("AcoYT")) bl.set(true);
             });
 
+            //? if < 26.4 {
+            /*RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+             *///? } else {
+            GuiPipeline pipeline = GuiPipeline.TEXTURED;
+            //? }
             if (bl.get()) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, AcornLib.id("acorn.png"), rowWidth - 5, y, 0.0F, 0.0F, 16, 16, 16, 16);
+                graphics.blit(pipeline, AcornLib.id("acorn.png"), rowWidth - 5, y, 0.0F, 0.0F, 16, 16, 16, 16);
             }
 
             // ModMenu Icons
             for (String modIde : ALib.MM_ICONS.keySet()) {
                 if (modIde.equals(modId)) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, ALib.MM_ICONS.get(modId), rowWidth - (bl.get() ? 17 : 5), y, 0.0F, 0.0F, 16, 16, 16, 16);
+                    graphics.blit(pipeline, ALib.MM_ICONS.get(modId), rowWidth - (bl.get() ? 17 : 5), y, 0.0F, 0.0F, 16, 16, 16, 16);
                 }
             }
 
             for (String modIde : ALib.MM_MORE_ICONS.keySet()) {
                 if (modIde.equals(modId)) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, ALib.MM_MORE_ICONS.get(modId), rowWidth - 29, y, 0.0F, 0.0F, 16, 16, 16, 16);
+                    graphics.blit(pipeline, ALib.MM_MORE_ICONS.get(modId), rowWidth - 29, y, 0.0F, 0.0F, 16, 16, 16, 16);
                 }
             }
 
