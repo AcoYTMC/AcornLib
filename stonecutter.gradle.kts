@@ -3,7 +3,7 @@ plugins {
     id("com.modrinth.minotaur") version "2.+" apply false
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

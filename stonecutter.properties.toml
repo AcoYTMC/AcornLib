@@ -5,7 +5,7 @@ mod.group = "net.acoyt.acornlib"
 mod.version = "1.1.1"
 
 deps.fabric_loader = "0.19.3"
-loomx.loom_version = "1.17-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 ["1.21.1"]
 mod.mc_compat = "1.21.1"
@@ -54,3 +54,15 @@ deps.midnightlib = "1.9.3+26.3-fabric"
 deps.cca = "8.0.1"
 deps.trinkets_slug = "trinkets-updated"
 deps.trinkets = "4.2.1+26.3"
+
+["26.4"]
+mod.mc_compat = "26.4"
+mod.mc_releases = ["26.4"]
+mod.components = ["acornlib:data", "acornlib:happy_ghast_plush"]
+
+deps.fabric_api = "0.170.1+26.4.1"
+deps.modmenu = "22.0.0-rc.3"
+deps.midnightlib = "1.10.1+26.4-fabric"
+deps.cca = "8.2.0"
+deps.trinkets_slug = "trinkets-updated"
+deps.trinkets = "4.3.2+26.4.1"
