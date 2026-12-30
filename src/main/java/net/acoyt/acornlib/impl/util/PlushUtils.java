@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -141,7 +142,12 @@ public class PlushUtils {
 
         ALib.plushies.forEach(plushData -> sounds.put(plushData.block(), plushData.soundEvent()));
 
-        return sounds.getOrDefault(state.getBlock(), SoundEvents.WOOL_HIT);
+
+        //? if < 26.4 {
+        /*return sounds.getOrDefault(state.getBlock(), SoundEvents.WOOL_HIT);
+        *///? } else {
+        return sounds.getOrDefault(state.getBlock(), SoundEvents.WOOL.hitSound().get().value());
+        //? }
     }
 
     // Plush Sound from ItemStack

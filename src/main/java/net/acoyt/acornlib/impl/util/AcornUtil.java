@@ -2,7 +2,9 @@ package net.acoyt.acornlib.impl.util;
 
 import io.netty.buffer.ByteBuf;
 import net.acoyt.acornlib.impl.AcornLib;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -45,10 +47,10 @@ public class AcornUtil {
             ResourceKey.codec(EquipmentAssets.ROOT_ID).fieldOf("assetId").forGetter(ArmorMaterial::assetId)
     ).apply(instance, ArmorMaterial::new));
 
-    public static final StreamCodec<ByteBuf, ArmorMaterial> ARMOR_MATERIAL_PACKET_CODEC = ByteBufCodecs.fromCodec(ARMOR_MATERIAL_CODEC);
+    public static final StreamCodec<ByteBuf, ArmorMaterial> ARMOR_MATERIAL_PACKET_CODEC = ByteBufCodecs.fromCodecTrusted(ARMOR_MATERIAL_CODEC);
     //? }
 
-    public static final StreamCodec<ByteBuf, Unit> UNIT_STREAM_CODEC = ByteBufCodecs.fromCodec(Unit.CODEC);
+    public static final StreamCodec<ByteBuf, Unit> UNIT_STREAM_CODEC = StreamCodec.unit(Unit.INSTANCE);
 
     // Birthday
     private static final LocalDate today = LocalDate.now();

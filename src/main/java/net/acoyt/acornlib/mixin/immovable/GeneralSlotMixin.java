@@ -23,9 +23,17 @@ import org.spongepowered.asm.mixin.Mixin;
         FuelSlot.class, IngredientsSlot.class, PotionSlot.class
 })
 public abstract class GeneralSlotMixin extends Slot {
-    public GeneralSlotMixin(Container inventory, int index, int x, int y) {
+
+    //? if < 26.4 {
+    /*public GeneralSlotMixin(Container inventory, int index, int x, int y) {
         super(inventory, index, x, y);
     }
+    *///?} else {
+    public GeneralSlotMixin(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
+    }
+    //? }
+
 
     @WrapMethod(method = "mayPlace")
     private boolean acornlib$cannotInsert(ItemStack itemStack, Operation<Boolean> original) {

@@ -55,7 +55,7 @@ public class AcornLib implements ModInitializer {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final String VERSION = /*$ mod_version*/ "1.1.1";
-    public static final String MINECRAFT = /*$ minecraft*/ "26.3";
+    public static final String MINECRAFT = /*$ minecraft*/ "26.4";
 
     public static boolean isSupporter(Player player) {
         return isSupporter(player.getUUID());

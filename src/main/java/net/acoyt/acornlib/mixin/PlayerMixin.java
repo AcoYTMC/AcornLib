@@ -130,7 +130,7 @@ public abstract class PlayerMixin extends LivingEntity {
             }
 
             if (stack.has(AcornDataComponents.HIT_SOUND)) {
-                SoundEvent soundEvent = SoundEvents.EMPTY;
+                SoundEvent soundEvent = null;
                 if (stack.get(AcornDataComponents.HIT_SOUND) != null) {
                     SoundEvent event = SoundEvent.createVariableRangeEvent(stack.getOrDefault(AcornDataComponents.HIT_SOUND, HitSoundComponent.DEFAULT).soundEvent());
                     //~ if > 1.21.1 'getLocation()' -> 'location()'
@@ -139,8 +139,10 @@ public abstract class PlayerMixin extends LivingEntity {
                     }
                 }
 
-                boolean bl = stack.getOrDefault(AcornDataComponents.HIT_SOUND, HitSoundComponent.DEFAULT).randomPitch();
-                this.playSound(soundEvent, 1.0F, bl ? (float) (1.0F + player.getRandom().nextGaussian() / 10f) : 1.0F);
+                if (soundEvent != null) {
+                    boolean bl = stack.getOrDefault(AcornDataComponents.HIT_SOUND, HitSoundComponent.DEFAULT).randomPitch();
+                    this.playSound(soundEvent, 1.0F, bl ? (float) (1.0F + player.getRandom().nextGaussian() / 10f) : 1.0F);
+                }
             }
         }
     }

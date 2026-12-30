@@ -1,14 +1,15 @@
 package net.acoyt.acornlib.mixin.client.hud;
 
 //~ if > 1.21.11 'render' -> 'extract' {
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.acoyt.acornlib.impl.cca.entity.AcornData;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 //~ if > 26.1.2 'Gui' -> 'Hud'
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluid;
@@ -41,17 +42,29 @@ public abstract class GuiMixin {
     //? }
 
     @Inject(method = "extractCameraOverlays", at = @At("HEAD"), cancellable = true)
-    private void acornlib$overlays(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$overlays(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$overlays(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().overlays, ci::cancel);
     }
 
     @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
-    private void acornlib$crosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$crosshair(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$crosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().crosshair, ci::cancel);
     }
 
     @Inject(method = "extractItemHotbar", at = @At("HEAD"), cancellable = true)
-    private void acornlib$hotbar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$hotbar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$hotbar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().hotbar, ci::cancel);
     }
 
@@ -92,11 +105,26 @@ public abstract class GuiMixin {
             method = "extractHotbarAndDecorations",
             at = @At(
                     value = "INVOKE",
-                    //~ if > 26.1.2 'ContextualBarRenderer;' -> 'ContextualBar;'
-                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    //? if > 26.3 {
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
+                    //? } else {
+                    /*//~ if > 26.1.2 'ContextualBarRenderer;' -> 'ContextualBar;'
+//                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    *///? }
             )
     )
-    //~ if > 26.1.2 'ContextualBarRenderer' -> 'ContextualBar'
+
+    //? if > 26.3 {
+    private void acornlib$experience1(ContextualBar instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
+        //~ if > 26.1.2 'Gui' -> 'Hud'
+        if (this.nextContextualInfoState() == Hud.ContextualInfo.EXPERIENCE) {
+            ifTrue(getData().experience, () -> original.call(instance, graphics));
+        } else {
+            original.call(instance, graphics);
+        }
+    }
+    //? } else {
+    /*//~ if > 26.1.2 'ContextualBarRenderer' -> 'ContextualBar'
     private void acornlib$experience1(ContextualBar instance, GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
         //~ if > 26.1.2 'Gui' -> 'Hud'
         if (this.nextContextualInfoState() == Hud.ContextualInfo.EXPERIENCE) {
@@ -105,6 +133,7 @@ public abstract class GuiMixin {
             original.call(instance, graphics, deltaTracker);
         }
     }
+    *///? }
 
     @WrapOperation(
             method = "extractHotbarAndDecorations",
@@ -125,33 +154,52 @@ public abstract class GuiMixin {
     *///? }
 
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-    private void acornlib$effects(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$effects(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$effects(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().effects, ci::cancel);
     }
 
-    @Inject(
-            method = "extractScoreboardSidebar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private void acornlib$sidebar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "extractScoreboardSidebar", at = @At("HEAD"), cancellable = true)
+    //? if > 26.3 {
+    private void acornlib$sidebar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+//    private void acornlib$sidebar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? }
         ifTrue(!getData().sidebar, ci::cancel);
     }
 
     @Inject(method = "extractTitle", at = @At("HEAD"), cancellable = true)
-    private void acornlib$titles(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$titles(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$titles(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().titles, ci::cancel);
     }
 
     @Inject(method = "extractChat", at = @At("HEAD"), cancellable = true)
-    private void acornlib$chat(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //? if > 26.3 {
+    private void acornlib$chat(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*private void acornlib$chat(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().chat, ci::cancel);
     }
 
-    @Inject(method = "extractTabList", at = @At("HEAD"), cancellable = true)
-    private void acornlib$players(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        ifTrue(!getData().players, ci::cancel);
+    //? if > 26.3 {
+    @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/PlayerTabOverlay;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+    private boolean acornlib$players(PlayerTabOverlay instance, GuiGraphicsExtractor guiGraphicsExtractor) {
+        return getData().players;
     }
+    //? } else {
+//    @Inject(method = "extractTabList", at = @At("HEAD"), cancellable = true)
+//    private void acornlib$players(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+//        ifTrue(!getData().players, ci::cancel);
+//    }
+    //? }
 
     @Inject(method = "extractSelectedItemName", at = @At("HEAD"), cancellable = true)
     private void acornlib$tooltip(GuiGraphicsExtractor graphics, CallbackInfo ci) {

@@ -29,7 +29,7 @@ public record SpecialParticleData(ParticleOptions particle, Vec3 position, Vec3 
             ExtraCodecs.ARGB_COLOR_CODEC.optionalFieldOf("color", 0xFFFFFF).forGetter(SpecialParticleData::color)
     ).apply(instance, SpecialParticleData::new));
 
-    public static final StreamCodec<ByteBuf, SpecialParticleData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC.codec());
+    public static final StreamCodec<ByteBuf, SpecialParticleData> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(CODEC.codec());
 
     public ParticleType<?> getType() {
         return particle.getType();

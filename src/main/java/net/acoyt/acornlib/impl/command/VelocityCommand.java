@@ -6,9 +6,11 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import net.acoyt.acornlib.impl.util.AcornUtil;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,7 +24,12 @@ import static net.minecraft.commands.Commands.literal;
  */
 public class VelocityCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ignoredContext, Commands.CommandSelection ignoredSelection) {
-        dispatcher.register(literal("velocity").requires(AcornUtil::hasPermissions)
+        dispatcher.register(literal("velocity")
+                //? if > 26.3 {
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                //? } else {
+//                .requires(AcornUtil::hasPermissions)
+                //? }
                 .then(argument("targets", EntityArgument.entities())
                         .then(literal("add")
                                 .then(argument("vec3", Vec3Argument.vec3(false))
@@ -71,7 +78,12 @@ public class VelocityCommand {
                                 )
                         ).then(literal("byEntity")
                                 .then(argument("anchor", EntityArgument.entity())
-                                        .then(argument("multiplier", FloatArgumentType.floatArg())
+                                        .then(
+                                              //? if > 26.3 {
+                                              argument("multiplier", FloatArgument.floatArg())
+                                              //? } else {
+//                                              argument("multiplier", FloatArgumentType.floatArg())
+                                              //? }
                                                 .executes(context -> {
                                                     for (Entity entity : EntityArgument.getEntities(context, "targets")) {
                                                         Entity anchor = EntityArgument.getEntity(context, "anchor");
@@ -88,7 +100,12 @@ public class VelocityCommand {
                                         )
                                 )
                         ).then(literal("multiply")
-                                .then(argument("multiplier", FloatArgumentType.floatArg())
+                                .then(
+                                      //? if > 26.3 {
+                                      argument("multiplier", FloatArgument.floatArg())
+                                      //? } else {
+//                                    argument("multiplier", FloatArgumentType.floatArg())
+                                      //? }
                                         .executes(context -> {
                                             for (Entity entity : EntityArgument.getEntities(context, "targets")) {
                                                 float multiplier = FloatArgumentType.getFloat(context, "multiplier");

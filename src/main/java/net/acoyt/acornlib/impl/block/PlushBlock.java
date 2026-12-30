@@ -8,6 +8,7 @@ import net.acoyt.acornlib.impl.index.AcornBlocks;
 import net.acoyt.acornlib.impl.index.AcornCriteria;
 import net.acoyt.acornlib.impl.util.PlushUtils;
 import net.acoyt.acornlib.impl.util.interfaces.LangDiffering;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -160,7 +161,11 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     }
 
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        //? if < 26.4 {
+        /*return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        *///? } else {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
+        //? }
     }
 
     //? if > 26.1.2 {

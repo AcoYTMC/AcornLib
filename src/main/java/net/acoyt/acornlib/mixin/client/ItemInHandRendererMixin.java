@@ -36,8 +36,10 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 //~ if > 26.1.2 'ItemInHandRenderer' -> 'FirstPersonHandsAndItemsRenderer'
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class ItemInHandRendererMixin {
-    //? if > 26.1.2 {
-    @Shadow protected abstract void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, float inverseArmHeight, float attackValue, HumanoidArm arm, PlayerRenderState playerState);
+    //? if > 26.3 {
+    @Shadow protected abstract void submitPlayerArm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, float inverseArmHeight, float attackValue, InteractionHand hand, HumanoidArm arm, PlayerRenderState playerState);
+    //? } else if > 26.1.2 {
+//    @Shadow protected abstract void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, float inverseArmHeight, float attackValue, HumanoidArm arm, PlayerRenderState playerState);
      //? } else {
     /*@Shadow protected abstract void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, float inverseArmHeight, float attackValue, HumanoidArm arm);
     *///? }
@@ -60,7 +62,11 @@ public abstract class ItemInHandRendererMixin {
             boolean bl = hand == InteractionHand.MAIN_HAND;
             HumanoidArm arm = bl ? mainArm : mainArm.getOpposite();
             poseStack.pushPose();
-            this.renderPlayerArm(poseStack, submitNodeCollector, lightCoords, inverseArmHeight, attack, arm, playerState);
+            //? if > 26.3 {
+            this.submitPlayerArm(poseStack, submitNodeCollector, lightCoords, inverseArmHeight, attack, hand, arm, playerState);
+            //? } else {
+//            this.renderPlayerArm(poseStack, submitNodeCollector, lightCoords, inverseArmHeight, attack, arm, playerState);
+            //? }
             poseStack.popPose();
         }
     }

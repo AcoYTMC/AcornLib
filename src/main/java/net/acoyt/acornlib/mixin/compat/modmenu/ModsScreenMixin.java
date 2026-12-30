@@ -66,7 +66,11 @@ public abstract class ModsScreenMixin extends Screen {
 
     //~ if > 1.21.11 'render' -> 'extractRenderState'
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    public void acornlib$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    //? if > 26.3 {
+    public void acornlib$render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //? } else {
+    /*public void acornlib$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    *///? }
         ModListEntry selectedEntry = this.selected;
         if (selectedEntry != null) {
             Mod mod = selectedEntry.getMod();
