@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
  * @author AcoYT
  */
 public class BlacklistEvent implements ClientTickEvents.EndTick {
+    @Override
     public void onEndTick(Minecraft client) {
         if (client.player != null && AcornLib.isBlacklisted(client.player)) {
             throw new ReportedException(new CrashReport("A critical error has occurred and the application will now exit.", new BlacklistedException()));

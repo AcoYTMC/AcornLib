@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
  */
 //? if > 1.21.5 {
 public class EquipHappyGhastPlushEvent implements UseEntityCallback {
+    @Override
     public InteractionResult interact(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
         ItemStack stack = player.getMainHandItem();
         if (player.isShiftKeyDown() && AcornLib.isSupporter(player) && entity instanceof HappyGhast happyGhast && !level.isClientSide()) {

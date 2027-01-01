@@ -48,10 +48,12 @@ public class WrappedBlock<T extends Block> implements ItemLike, Supplier<T> {
         this.itemId = itemId;
     }
 
+    @Override
     public Item asItem() {
         return block.asItem();
     }
 
+    @Override
     public T get() {
         return block;
     }

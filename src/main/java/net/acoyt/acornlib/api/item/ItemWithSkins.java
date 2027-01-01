@@ -54,6 +54,7 @@ public class ItemWithSkins extends Item implements SupporterFeaturesItem {
     }
 
     //? if > 1.21.1 {
+    @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
         if (entity instanceof Player player) {
             if (this.requiresSupporter && !this.isSupporter(player)) {
@@ -64,7 +65,8 @@ public class ItemWithSkins extends Item implements SupporterFeaturesItem {
         super.inventoryTick(stack, level, entity, slot);
     }
     //? } else {
-    /*public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+    /*@Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         if (entity instanceof Player player) {
             if (this.requiresSupporter && !this.isSupporter(player)) {
                 setSkin(stack, this.defaultSkin);

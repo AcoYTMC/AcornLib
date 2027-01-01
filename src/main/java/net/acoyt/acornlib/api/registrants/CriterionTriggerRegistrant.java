@@ -16,6 +16,7 @@ public class CriterionTriggerRegistrant extends RegistrantBase<CriterionTrigger<
     }
 
     @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // Criterions don't have lang
     }

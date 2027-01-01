@@ -2,7 +2,6 @@ package net.acoyt.acornlib.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.acoyt.acornlib.api.effect.UnclearableEffect;
 import net.acoyt.acornlib.api.item.AdvBurningItem;
 import net.acoyt.acornlib.api.item.CustomKillSourceItem;
@@ -65,19 +64,19 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @WrapOperation(
-            method = "hurtServer",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V"
-            )
-    )
-    private void acornlib$modifyAttackSource(LivingEntity instance, ServerLevel level, DamageSource source, float dmg, Operation<Void> original) {
-        DamageSource damageSource = CustomKillSourceItem.isHolding(instance)
-                ? ((CustomKillSourceItem) instance.getMainHandItem().getItem()).getKillSource(instance)
-                : source;
+    @WrapMethod(method = "hurtServer")
+    private boolean acornlib$modifyAttackSource(ServerLevel level, DamageSource source, float damage, Operation<Boolean> original) {
+        ItemStack stack = source.getWeaponItem();
 
-        original.call(instance, level, damageSource, dmg);
+        if (stack != null && stack.getItem() instanceof CustomKillSourceItem sourceItem) {
+            DamageSource killSource = sourceItem.getKillSource(source.getDirectEntity() instanceof LivingEntity living ? living : null);
+            if (killSource != null) {
+                original.call(level, killSource, damage);
+                return false;
+            }
+        }
+
+        return original.call(level, source, damage);
     }
     //? } else {
     /*@Inject(
@@ -95,19 +94,18 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @WrapOperation(
-            method = "hurt",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V"
-            )
-    )
-    private void acornlib$modifyAttackSource(LivingEntity instance, DamageSource source, float dmg, Operation<Void> original) {
-        DamageSource damageSource = CustomKillSourceItem.isHolding(instance)
-                ? ((CustomKillSourceItem) instance.getMainHandItem().getItem()).getKillSource(instance)
-                : source;
+    @WrapMethod(method = "hurt")
+    private boolean acornlib$modifyAttackSource(DamageSource source, float dmg, Operation<Boolean> original) {
+        ItemStack stack = source.getWeaponItem();
 
-        original.call(instance, damageSource, dmg);
+        if (stack != null && stack.getItem() instanceof CustomKillSourceItem sourceItem) {
+            DamageSource killSource = sourceItem.getKillSource(source.getDirectEntity() instanceof LivingEntity living ? living : null);
+            if (killSource != null) {
+                return original.call(killSource, dmg);
+            }
+        }
+
+        return original.call(source, dmg);
     }
     *///? }
 

@@ -8,13 +8,10 @@ package net.acoyt.acornlib.api.registrants;
 //? if > 26.1.2
 import net.acoyt.acornlib.api.block.WrappedBlock;
 import net.acoyt.acornlib.api.template.RegistrantBase;
-import net.acoyt.acornlib.impl.util.interfaces.LangDiffering;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
@@ -35,9 +32,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-
 //? } else {
-//? }
+/*import net.minecraft.core.Registry;
+*///? }
 
 /**
  * @author AcoYT
@@ -112,19 +109,11 @@ public class BlockRegistrant extends RegistrantBase<Block> {
         });
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(block -> {
-            if (block instanceof LangDiffering differing) {
-                Optional<String> key = differing.getDifferedKey(block);
-                String translationKey = key.orElse(block.getDescriptionId());
-                Identifier id = getId(block);
-                if (!Language.getInstance().has(translationKey)) {
-                    builder.add(key.orElse(block.getDescriptionId()), formatString(id.getPath()));
-                }
-            } else {
-                Identifier id = getId(block);
-                builder.add(block, formatString(id.getPath()));
-            }
+            Identifier id = getId(block);
+            builder.add(block, formatString(id.getPath()));
         });
     }
 }

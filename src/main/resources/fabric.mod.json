@@ -18,13 +18,19 @@
             "net.acoyt.acornlib.impl.AcornLib"
         ],
         "client": [
-            "net.acoyt.acornlib.impl.AcornLibClient"
+            "net.acoyt.acornlib.impl.client.AcornLibClient"
         ],
         "fabric-datagen": [
             "net.acoyt.acornlib.data.AcornDatagen"
         ],
         "cardinal-components": [
             "net.acoyt.acornlib.impl.cca.AcornComponents"
+        ],
+        "mixinsquared": [
+            "net.acoyt.acornlib.compat.AcornMixinCanceller"
+        ],
+        "modmenu": [
+            "net.acoyt.acornlib.compat.ModMenuCompat"
         ]
     },
     "mixins": [
@@ -32,7 +38,7 @@
     ],
     "accessWidener": "${access_widener}",
     "depends": {
-        "fabricloader": ">=0.17",
+        "fabricloader": ">=0.19",
         "minecraft": "${minecraft}"
     },
     "custom": {

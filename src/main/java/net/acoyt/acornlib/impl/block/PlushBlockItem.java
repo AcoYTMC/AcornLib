@@ -1,17 +1,14 @@
 package net.acoyt.acornlib.impl.block;
 
-import net.acoyt.acornlib.impl.util.interfaces.LangDiffering;
+import net.acoyt.acornlib.impl.index.AcornBlocks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
-import java.util.Optional;
-
 /**
  * @author AcoYT
  */
-@SuppressWarnings("unchecked")
 public class PlushBlockItem extends BlockItem {
     public final int descColor;
 
@@ -28,12 +25,12 @@ public class PlushBlockItem extends BlockItem {
         this(block, properties, -1);
     }
 
+    @Override
     public Component getName(ItemStack stack) {
-        if (this.getBlock() instanceof LangDiffering differing) {
-            Optional<String> differed = (Optional<String>) differing.getDifferedKey(this.getBlock());
-            if (differed.isPresent()) {
-                return Component.translatable(differed.get());
-            }
+        //~ if > 26.1.2 'PLUSH' -> 'PLUSH.get()'
+        if (this.getBlock() == AcornBlocks.CLOWN_ACO_PLUSH.get() || this.getBlock() == AcornBlocks.FESTIVE_ACO_PLUSH.get()) {
+            //~ if > 26.1.2 'PLUSH' -> 'PLUSH.get()'
+            return AcornBlocks.ACO_PLUSH.get().getName();
         }
 
         return super.getName(stack);

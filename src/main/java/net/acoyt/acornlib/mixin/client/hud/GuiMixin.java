@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.acoyt.acornlib.impl.cca.entity.AcornData;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 //~ if > 26.1.2 'Gui' -> 'Hud'
 import net.minecraft.client.gui.Hud;
@@ -109,7 +110,7 @@ public abstract class GuiMixin {
                     target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
                     //? } else {
                     /*//~ if > 26.1.2 'ContextualBarRenderer;' -> 'ContextualBar;'
-//                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
                     *///? }
             )
     )
@@ -166,8 +167,8 @@ public abstract class GuiMixin {
     //? if > 26.3 {
     private void acornlib$sidebar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
     //? } else {
-//    private void acornlib$sidebar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-    //? }
+    /*private void acornlib$sidebar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    *///? }
         ifTrue(!getData().sidebar, ci::cancel);
     }
 
@@ -195,11 +196,11 @@ public abstract class GuiMixin {
         return getData().players;
     }
     //? } else {
-//    @Inject(method = "extractTabList", at = @At("HEAD"), cancellable = true)
-//    private void acornlib$players(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-//        ifTrue(!getData().players, ci::cancel);
-//    }
-    //? }
+    /*@Inject(method = "extractTabList", at = @At("HEAD"), cancellable = true)
+    private void acornlib$players(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        ifTrue(!getData().players, ci::cancel);
+    }
+    *///? }
 
     @Inject(method = "extractSelectedItemName", at = @At("HEAD"), cancellable = true)
     private void acornlib$tooltip(GuiGraphicsExtractor graphics, CallbackInfo ci) {

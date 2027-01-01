@@ -33,6 +33,7 @@ public class PlaneModel extends Model.Simple {
         this.bone = root.getChild("bone");
     }
 
+    @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int light, int overlay, int color) {
         bone.render(poseStack, vertexConsumer, light, overlay, color);
     }

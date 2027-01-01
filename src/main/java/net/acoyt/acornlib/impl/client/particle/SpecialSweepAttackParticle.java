@@ -70,6 +70,7 @@ public class SpecialSweepAttackParticle extends SingleQuadParticle {
         *///? }
     }
 
+    @Override
     public void tick() {
         this.xo = this.x;
         this.yo = this.y;
@@ -82,6 +83,7 @@ public class SpecialSweepAttackParticle extends SingleQuadParticle {
     }
 
     //? if > 1.21.11 {
+    @Override
     public void extractRotatedQuad(QuadParticleRenderState submittable, Camera camera, Quaternionf rotation, float tickProgress) {
         this.setSprite(this.spriteWithAge.get(this.age, this.lifetime * 2));
         this.setColor(this.baseColor.x, this.baseColor.y, this.baseColor.z);
@@ -92,11 +94,13 @@ public class SpecialSweepAttackParticle extends SingleQuadParticle {
         super.extractRotatedQuad(submittable, camera, rotation, tickProgress);
     }
 
+    @Override
     public Layer getLayer() {
         return Layer.TRANSLUCENT;
     }
     //? } else if > 1.21.5 {
-    /*public void extractRotatedQuad(QuadParticleRenderState renderState, Camera camera, Quaternionf rotation, float tickProgress) {
+    /*@Override
+    public void extractRotatedQuad(QuadParticleRenderState renderState, Camera camera, Quaternionf rotation, float tickProgress) {
         this.setSprite(this.spriteWithAge.get(this.age, this.lifetime * 2));
         this.setColor(this.baseColor.x, this.baseColor.y, this.baseColor.z);
         super.extractRotatedQuad(renderState, camera, rotation, tickProgress);
@@ -106,11 +110,13 @@ public class SpecialSweepAttackParticle extends SingleQuadParticle {
         super.extractRotatedQuad(renderState, camera, rotation, tickProgress);
     }
 
+    @Override
     public Layer getLayer() {
         return Layer.TRANSLUCENT;
     }
     *///? } else {
-    /*public void renderRotatedQuad(VertexConsumer vertexConsumer, Camera camera, Quaternionf rotation, float tickProgress) {
+    /*@Override
+    public void renderRotatedQuad(VertexConsumer vertexConsumer, Camera camera, Quaternionf rotation, float tickProgress) {
         this.setSprite(this.spriteWithAge.get(this.age, this.lifetime * 2));
         this.setColor(this.baseColor.x, this.baseColor.y, this.baseColor.z);
         super.renderRotatedQuad(vertexConsumer, camera, rotation, tickProgress);
@@ -120,6 +126,7 @@ public class SpecialSweepAttackParticle extends SingleQuadParticle {
         super.renderRotatedQuad(vertexConsumer, camera, rotation, tickProgress);
     }
 
+    @Override
     public ParticleRenderType getRenderType() {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
@@ -128,11 +135,13 @@ public class SpecialSweepAttackParticle extends SingleQuadParticle {
     @Environment(EnvType.CLIENT)
     public record Provider(SpriteSet spriteProvider) implements ParticleProvider<SweepParticleEffect> {
         //? if > 1.21.8 {
+        @Override
         public Particle createParticle(SweepParticleEffect parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ, RandomSource random) {
             return new SpecialSweepAttackParticle(level, x, y, z, this.spriteProvider, parameters);
         }
         //? } else {
-        /*public Particle createParticle(SweepParticleEffect parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+        /*@Override
+        public Particle createParticle(SweepParticleEffect parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
             return new SpecialSweepAttackParticle(level, x, y, z, this.spriteProvider, parameters);
         }
         *///? }

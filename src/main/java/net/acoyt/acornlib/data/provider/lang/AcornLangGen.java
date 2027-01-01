@@ -29,6 +29,7 @@ public class AcornLangGen extends OrganizedLanguageProvider {
         super(output, registryLookup);
     }
 
+    @Override
     public void generateAdvancements(HolderLookup.Provider registries, TranslationBuilder builder) {
         builder.add("advancements.acornlib.complete_collection.description", "Only $29.99!");
         builder.add("advancements.acornlib.complete_collection.title", "A Complete Collection");
@@ -36,6 +37,7 @@ public class AcornLangGen extends OrganizedLanguageProvider {
         builder.add("advancements.acornlib.honk.title", "HONK!!!");
     }
 
+    @Override
     public void generateCommands(HolderLookup.Provider registries, TranslationBuilder builder) {
         builder.add("command.acornlib.perspective.get", "Perspective is %s for player %s");
         builder.add("command.acornlib.perspective.empty", "Perspective is empty for player %s");
@@ -44,6 +46,7 @@ public class AcornLangGen extends OrganizedLanguageProvider {
         builder.add("command.acornlib.hud_data.set", "Set value for %s to %s");
     }
 
+    @Override
     public void generateConfigs(HolderLookup.Provider registries, TranslationBuilder builder) {
         registerConfig(builder, "allowSupporterNameColors",
                 "Allow Supporter Name Colors", "Whether Supporters/Friends should have custom name colors.",
@@ -62,6 +65,7 @@ public class AcornLangGen extends OrganizedLanguageProvider {
         registerCategory(builder, "display", "Display", AcornLib.MOD_ID);
     }
 
+    @Override
     public void generateRegistrants(HolderLookup.Provider registries, TranslationBuilder builder) {
         AcornBlockTags.BLOCKS.registerLang(registries, builder);
         AcornItemTags.ITEMS.registerLang(registries, builder);
@@ -74,6 +78,7 @@ public class AcornLangGen extends OrganizedLanguageProvider {
         AcornItems.ITEMS.registerLang(registries, builder);
     }
 
+    @Override
     public void generateSubtitles(HolderLookup.Provider registries, TranslationBuilder builder) {
         builder.add("acornlib.subtitles.aco_plush.honk", "Aco Plush Honks");
         builder.add("acornlib.subtitles.chem_plush.honk", "squarsh");
@@ -84,6 +89,7 @@ public class AcornLangGen extends OrganizedLanguageProvider {
         builder.add("acornlib.subtitles.toast_plush.honk", "Mrrew :3");
     }
 
+    @Override
     public void generateTexts(HolderLookup.Provider registries, TranslationBuilder builder) {
         // Plush Descriptions
         //~ if > 26.1.2 'PLUSH' -> 'PLUSH.get()' {

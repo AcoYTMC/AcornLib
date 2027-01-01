@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
  * @author AcoYT
  */
 public class PlayerDeathCriterionEvent implements ServerLivingEntityEvents.AfterDeath {
+    @Override
     public void afterDeath(LivingEntity living, DamageSource source) {
         if (living instanceof ServerPlayer player) {
             AcornCriteria.PLAYER_DEATH.trigger(player);

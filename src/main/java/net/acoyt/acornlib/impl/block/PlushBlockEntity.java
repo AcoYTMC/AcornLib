@@ -2,6 +2,7 @@ package net.acoyt.acornlib.impl.block;
 
 import net.acoyt.acornlib.impl.index.AcornBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -70,29 +71,42 @@ public class PlushBlockEntity extends BlockEntity {
     }
 
     //? if > 1.21.1 {
+    @Override
     public void saveAdditional(ValueOutput view) {
         view.putDouble("Squish", squish);
     }
 
+    @Override
     public void loadAdditional(ValueInput view) {
         squish = view.getDoubleOr("Squish", 0.0);
     }
     //? } else {
-    /*public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+    /*@Override
+    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putDouble("Squish", squish);
     }
 
+    @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         squish = tag.getDouble("Squish");
     }
     *///? }
 
     @Nullable
+    @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
+    //? if > 26.3 {
+    @Override
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+    //? } else {
+    /*@Override
     public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
         return saveWithoutMetadata(provider);
     }
+    *///? }
 }

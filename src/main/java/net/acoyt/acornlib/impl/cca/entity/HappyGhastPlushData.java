@@ -30,6 +30,7 @@ public class HappyGhastPlushData implements AutoSyncedComponent, CommonTickingCo
         KEY.sync(this.happyGhast);
     }
 
+    @Override
     public void tick() {
         if (this.fallback > 0) {
             this.fallback--;
@@ -39,11 +40,13 @@ public class HappyGhastPlushData implements AutoSyncedComponent, CommonTickingCo
         }
     }
 
+    @Override
     public void readData(ValueInput view) {
         this.plushStack = view.read("PlushStack", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         this.fallback = view.getIntOr("Fallback", 0);
     }
 
+    @Override
     public void writeData(ValueOutput view) {
         if (!this.plushStack.isEmpty()) {
             view.store("PlushStack", ItemStack.CODEC, this.plushStack);

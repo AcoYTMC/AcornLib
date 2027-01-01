@@ -61,6 +61,7 @@ public class AcornModelGen extends FabricModelProvider {
         super(output);
     }
 
+    @Override
     public void generateBlockStateModels(BlockModelGenerators generators) {
         //~ if > 26.1.2 'PLUSH, ' -> 'PLUSH.get(), ' {
         registerPlush(generators,
@@ -106,6 +107,7 @@ public class AcornModelGen extends FabricModelProvider {
         //~ }
     }
 
+    @Override
     public void generateItemModels(ItemModelGenerators generators) {
         generators.generateFlatItem(ACORN, ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(GOLDEN_ACORN, ModelTemplates.FLAT_ITEM);

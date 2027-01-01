@@ -19,9 +19,11 @@ import java.util.function.Consumer;
  */
 public class PlushTooltipEvent implements BetterItemTooltipEvent {
     //? if > 1.21.1 {
+    @Override
     public void getTooltip(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, Consumer<Component> lines) {
     //? } else {
-    /*public void getTooltip(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> lines) {
+    /*@Override
+    public void getTooltip(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> lines) {
     *///? }
         if (stack.getItem() instanceof PlushBlockItem blockItem) {
             if (blockItem.descColor != -1) {

@@ -31,6 +31,7 @@ public class RangedSoundInstance extends AbstractSoundInstance implements Tickab
         this.attenuation = Attenuation.NONE;
     }
 
+    @Override
     public void tick() {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) {
@@ -55,6 +56,7 @@ public class RangedSoundInstance extends AbstractSoundInstance implements Tickab
         }
     }
 
+    @Override
     public boolean isStopped() {
         return this.done;
     }

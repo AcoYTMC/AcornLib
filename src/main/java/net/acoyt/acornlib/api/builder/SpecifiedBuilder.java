@@ -19,6 +19,7 @@ public abstract class SpecifiedBuilder<T, O> implements IdContained {
         this.modId = modId;
     }
 
+    @Override
     public String getModId() {
         return this.modId;
     }

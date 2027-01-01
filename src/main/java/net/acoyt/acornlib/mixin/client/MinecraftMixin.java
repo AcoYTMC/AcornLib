@@ -2,7 +2,7 @@ package net.acoyt.acornlib.mixin.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.acoyt.acornlib.impl.AcornLibClient;
+import net.acoyt.acornlib.impl.client.AcornLibClient;
 import net.acoyt.acornlib.impl.index.AcornDataComponents;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;

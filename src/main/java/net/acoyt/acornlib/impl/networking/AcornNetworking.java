@@ -28,6 +28,7 @@ public interface AcornNetworking {
     }
 
     class Impl implements NetworkingInitializer {
+        @Override
         public void registerTypes() {
             //? if > 1.21.11 {
             PayloadTypeRegistry.clientboundPlay().register(ForcePerspectivePayload.TYPE, ForcePerspectivePayload.CODEC);
@@ -44,10 +45,12 @@ public interface AcornNetworking {
             *///? }
         }
 
+        @Override
         public void registerServerboundPackets() {
             ServerPlayNetworking.registerGlobalReceiver(ChangePerspectivePayload.TYPE, new ChangePerspectivePayload.Receiver());
         }
 
+        @Override
         @Environment(EnvType.CLIENT)
         public void registerClientboundPackets() {
             ClientPlayNetworking.registerGlobalReceiver(ForcePerspectivePayload.TYPE, new ForcePerspectivePayload.Receiver());

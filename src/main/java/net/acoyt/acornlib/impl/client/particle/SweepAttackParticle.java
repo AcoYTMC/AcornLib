@@ -31,10 +31,13 @@ public class SweepAttackParticle extends SingleQuadParticle {
         this.setSpriteFromAge(spriteWithAge);
     }
 
+    @Override
+    //~ if > 1.21.11 'getLightColor' -> 'getLightCoords'
     public int getLightCoords(float a) {
         return 0xFFFFFF;
     }
 
+    @Override
     public void tick() {
         this.xo = this.x;
         this.yo = this.y;
@@ -48,11 +51,13 @@ public class SweepAttackParticle extends SingleQuadParticle {
     }
 
     //? if > 1.21.5 {
+    @Override
     public Layer getLayer() {
         return Layer.TRANSLUCENT;
     }
     //? } else {
-    /*public ParticleRenderType getRenderType() {
+    /*@Override
+    public ParticleRenderType getRenderType() {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
     *///? }
@@ -60,11 +65,13 @@ public class SweepAttackParticle extends SingleQuadParticle {
     @Environment(EnvType.CLIENT)
     public record Provider(SpriteSet spriteSet) implements ParticleProvider<SimpleParticleType> {
         //? if > 1.21.8 {
+        @Override
         public Particle createParticle(SimpleParticleType parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ, RandomSource random) {
             return new SweepAttackParticle(level, x, y, z, velocityX, this.spriteSet);
         }
         //? } else {
-        /*public Particle createParticle(SimpleParticleType parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+        /*@Override
+        public Particle createParticle(SimpleParticleType parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
             return new SweepAttackParticle(level, x, y, z, velocityX, this.spriteSet);
         }
         *///? }

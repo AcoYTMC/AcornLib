@@ -17,6 +17,7 @@ public class MobEffectRegistrant extends RegistrantBase<MobEffect> {
         super(modId, BuiltInRegistries.MOB_EFFECT);
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(effect -> {
             Identifier id = getId(effect);

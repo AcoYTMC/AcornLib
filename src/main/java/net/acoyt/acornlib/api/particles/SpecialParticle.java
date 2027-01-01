@@ -7,12 +7,12 @@ import net.minecraft.client.particle.*;
 import org.jetbrains.annotations.ApiStatus;
 
 //? if > 1.21.11 {
+import net.acoyt.acornlib.impl.client.AcornLibClient;
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import org.joml.Quaternionf;
-import net.acoyt.acornlib.impl.AcornLibClient;
 //? } else if > 1.21.8 {
 /*import net.minecraft.client.renderer.state.QuadParticleRenderState;
-*///? }
+ *///? }
 
 //? if > 1.21.8 {
 import net.minecraft.util.RandomSource;
@@ -30,9 +30,9 @@ import net.minecraft.util.ARGB;
 @ApiStatus.Experimental
 //? if > 1.21.8 {
 public class SpecialParticle extends SingleQuadParticle {
-//? } else {
-/*public class SpecialParticle extends TextureSheetParticle {
-*///? }
+    //? } else {
+    /*public class SpecialParticle extends TextureSheetParticle {
+     *///? }
     private final SpecialParticleData particleData;
 
     public SpecialParticle(ClientLevel level, SpriteSet spriteSet, SpecialParticleData particleData) {
@@ -47,6 +47,7 @@ public class SpecialParticle extends SingleQuadParticle {
         this.particleData = particleData;
     }
 
+    @Override
     public void tick() {
         super.tick();
         //if (this.particleData.particle() instanceof Particle particle) {
@@ -55,6 +56,7 @@ public class SpecialParticle extends SingleQuadParticle {
     }
 
     //? if > 1.21.11 {
+    @Override
     public void extractRotatedQuad(QuadParticleRenderState renderState, Quaternionf rotation, float x, float y, float z, float partialTickTime) {
         rotation.add(this.particleData.rotation());
         if (this.particleData.size() != - 1.0F) this.scale(this.particleData.size());
@@ -62,17 +64,20 @@ public class SpecialParticle extends SingleQuadParticle {
         super.extractRotatedQuad(renderState, rotation, x, y, z, partialTickTime);
     }
 
+    @Override
     public ParticleRenderType getGroup() {
         return AcornLibClient.SPECIAL;
     }
 //? }
 
     //? if > 1.21.8 {
+    @Override
     public Layer getLayer() {
         return Layer.TRANSLUCENT;
     }
     //? } else {
-    /*public ParticleRenderType getRenderType() {
+    /*@Override
+    public ParticleRenderType getRenderType() {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
     *///? }
@@ -80,11 +85,13 @@ public class SpecialParticle extends SingleQuadParticle {
     @Environment(EnvType.CLIENT)
     public record Provider(SpriteSet spriteProvider) implements ParticleProvider<SpecialParticleData> {
         //? if > 1.21.8 {
+        @Override
         public Particle createParticle(SpecialParticleData particleData, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ, RandomSource random) {
             return new SpecialParticle(level, this.spriteProvider, particleData);
         }
         //? } else {
-        /*public Particle createParticle(SpecialParticleData particleData, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+        /*@Override
+        public Particle createParticle(SpecialParticleData particleData, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
             return new SpecialParticle(level, this.spriteProvider, particleData);
         }
         *///? }

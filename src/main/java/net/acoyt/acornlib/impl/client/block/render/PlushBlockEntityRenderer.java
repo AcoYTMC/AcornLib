@@ -61,12 +61,14 @@ public class PlushBlockEntityRenderer implements BlockEntityRenderer<PlushBlockE
     }
 
     //? if > 1.21.8 {
+    @Override
     public PlushBlockEntityRenderState createRenderState() {
         return new PlushBlockEntityRenderState();
     }
     //? }
 
     //? if > 1.21.11 {
+    @Override
     public void submit(PlushBlockEntityRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraState) {
         Minecraft minecraft = Minecraft.getInstance();
         float tickDelta = MiscUtils.getTickDelta();
@@ -84,7 +86,8 @@ public class PlushBlockEntityRenderer implements BlockEntityRenderer<PlushBlockE
         poseStack.popPose();
     }
     //? } else if > 1.21.4 {
-    /*public void submit(PlushBlockEntityRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraState) {
+    /*@Override
+    public void submit(PlushBlockEntityRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraState) {
         float tickDelta = MiscUtils.getTickDelta();
 
         poseStack.pushPose();
@@ -108,7 +111,8 @@ public class PlushBlockEntityRenderer implements BlockEntityRenderer<PlushBlockE
         poseStack.popPose();
     }
     *///? } else {
-    /*public void render(PlushBlockEntity entity, float tickDelta, PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay) {
+    /*@Override
+    public void render(PlushBlockEntity entity, float tickDelta, PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay) {
         poseStack.pushPose();
 
         var squish = entity.getSquish();
@@ -132,6 +136,7 @@ public class PlushBlockEntityRenderer implements BlockEntityRenderer<PlushBlockE
     *///? }
 
     //? if > 1.21.8 {
+    @Override
     public void extractRenderState(PlushBlockEntity blockEntity, PlushBlockEntityRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         state.squish = blockEntity.getSquish();

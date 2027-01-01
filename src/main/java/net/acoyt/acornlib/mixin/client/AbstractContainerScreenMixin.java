@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.acoyt.acornlib.impl.index.AcornDataComponents;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -16,6 +15,9 @@ import org.spongepowered.asm.mixin.injection.At;
 
 //? if > 1.21.1
 import net.minecraft.client.input.KeyEvent;
+
+//? if > 26.3
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 
 /**
  * @author AcoYT

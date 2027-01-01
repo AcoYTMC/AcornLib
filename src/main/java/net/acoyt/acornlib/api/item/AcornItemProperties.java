@@ -15,63 +15,63 @@ import net.minecraft.world.item.Item;
  * @author AcoYT
  */
 @SuppressWarnings("unused")
-public class AcornItemSettings extends Item.Properties {
-    public AcornItemSettings twoHanded() {
+public class AcornItemProperties extends Item.Properties {
+    public AcornItemProperties twoHanded() {
         this.component(AcornDataComponents.TWO_HANDED, Unit.INSTANCE);
         return this;
     }
 
-    public AcornItemSettings followsCam() {
+    public AcornItemProperties followsCam() {
         this.component(AcornDataComponents.FOLLOWS_CAM, Unit.INSTANCE);
         return this;
     }
 
-    public AcornItemSettings showHand() {
+    public AcornItemProperties showHand() {
         this.component(AcornDataComponents.SHOW_HAND, Unit.INSTANCE);
         return this;
     }
 
-    public AcornItemSettings undroppable() {
+    public AcornItemProperties undroppable() {
         this.component(AcornDataComponents.UNDROPPABLE, Unit.INSTANCE);
         return this;
     }
 
-    public AcornItemSettings skin(String skin) {
+    public AcornItemProperties skin(String skin) {
         this.component(AcornDataComponents.SKIN, skin);
         return this;
     }
 
-    public AcornItemSettings secondaryModel(Identifier modelId) {
+    public AcornItemProperties secondaryModel(Identifier modelId) {
         this.component(AcornDataComponents.SECONDARY_MODEL, modelId);
         return this;
     }
 
-    public AcornItemSettings tertiaryModel(Identifier modelId) {
+    public AcornItemProperties tertiaryModel(Identifier modelId) {
         this.component(AcornDataComponents.TERTIARY_MODEL, modelId);
         return this;
     }
 
-    public AcornItemSettings hitParticle(ParticleOptions particle) {
+    public AcornItemProperties hitParticle(ParticleOptions particle) {
         this.component(AcornDataComponents.HIT_PARTICLE, new HitParticleComponent(particle, 0));
         return this;
     }
 
-    public AcornItemSettings hitParticle(ParticleOptions particle, int count) {
+    public AcornItemProperties hitParticle(ParticleOptions particle, int count) {
         this.component(AcornDataComponents.HIT_PARTICLE, new HitParticleComponent(particle, count));
         return this;
     }
 
-    public AcornItemSettings hitSound(SoundEvent soundEvent) {
+    public AcornItemProperties hitSound(SoundEvent soundEvent) {
         this.component(AcornDataComponents.HIT_SOUND, new HitSoundComponent(soundEvent.location(), false));
         return this;
     }
 
-    public AcornItemSettings hitSound(SoundEvent soundEvent, boolean randomPitch) {
+    public AcornItemProperties hitSound(SoundEvent soundEvent, boolean randomPitch) {
         this.component(AcornDataComponents.HIT_SOUND, new HitSoundComponent(soundEvent.location(), randomPitch));
         return this;
     }
 
-    public AcornItemSettings sweepParticle(int base, int shadow) {
+    public AcornItemProperties sweepParticle(int base, int shadow) {
         this.component(AcornDataComponents.SWEEP_PARTICLE, new SweepParticleComponent(base, shadow));
         return this;
     }

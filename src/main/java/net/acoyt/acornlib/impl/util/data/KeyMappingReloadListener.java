@@ -21,6 +21,7 @@ import java.util.Map;
     public static final Map<Identifier, KeyMapping> KEYMAPPINGS = new HashMap<>();
     public static final Map<KeyMapping, Identifier> BACKWARDS = new HashMap<>();
 
+    @Override
     public Map<Identifier, KeyMapping> prepare(SharedState state) {
         Map<Identifier, KeyData> raw = new HashMap<>();
         SimpleJsonResourceReloadListener.scanDirectory(state.resourceManager(), FileToIdConverter.json(PATH),
@@ -33,6 +34,7 @@ import java.util.Map;
         return finalized;
     }
 
+    @Override
     public void apply(Map<Identifier, KeyMapping> prepared, SharedState state) {
         KEYMAPPINGS.clear();
         KEYMAPPINGS.putAll(prepared);

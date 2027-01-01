@@ -19,17 +19,19 @@ import java.util.UUID;
  * @author AcoYT
  */
 @SuppressWarnings("deprecation")
-public class SupporterUtils {
+public final class SupporterUtils {
+    private static final PlayerInfo DEFAULT = new PlayerInfo("017f5cdc-086b-4d98-a0c2-7dc43d5117bd", "AcoYT");
     private static final List<PlayerInfo> cachedSupporters = new ArrayList<>();
     private static final List<PlayerInfo> cachedFriends = new ArrayList<>();
     private static final List<PlayerInfo> cachedBlacklisted = new ArrayList<>();
     private long lastFetchTime = 0;
 
+    private static final long CACHE_INTERVAL = 5 * 60 * 1000;
+
     public List<List<PlayerInfo>> fetchPlayers() {
         long now = System.currentTimeMillis();
-        long CACHE_DURATION = 5 * 60 * 1000;
 
-        if (now - lastFetchTime < CACHE_DURATION) {
+        if (now - lastFetchTime < CACHE_INTERVAL) {
             if (!cachedSupporters.isEmpty() || !cachedFriends.isEmpty() || !cachedBlacklisted.isEmpty()) {
                 return List.of(
                         cachedSupporters,
@@ -115,7 +117,7 @@ public class SupporterUtils {
         } catch (IOException e) {
             AcornLib.LOGGER.error("Failed to fetch: {}. Returning empty list.", e.getMessage());
             lastFetchTime = now;
-            return List.of();
+            return List.of(List.of(), List.of(), List.of());
         }
 
         return List.of(

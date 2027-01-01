@@ -21,11 +21,13 @@ public record ForcePerspectivePayload(String perspective) implements CustomPacke
             ForcePerspectivePayload::new
     );
 
+    @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 
     public static class Receiver implements ClientPlayNetworking.PlayPayloadHandler<ForcePerspectivePayload> {
+        @Override
         public void receive(ForcePerspectivePayload payload, ClientPlayNetworking.Context context) {
             Minecraft minecraft = Minecraft.getInstance();
             if (minecraft.player == null) return;

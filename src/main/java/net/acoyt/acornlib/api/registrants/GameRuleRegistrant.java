@@ -1,16 +1,9 @@
 package net.acoyt.acornlib.api.registrants;
 
 //? if > 1.21.10 {
-import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
 import net.acoyt.acornlib.api.template.RegistrantBase;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
-import net.minecraft.advancements.predicates.MinMaxBounds;
-import net.minecraft.commands.arguments.BooleanArgument;
-import net.minecraft.commands.arguments.IntegerArgument;
-import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -20,6 +13,17 @@ import net.minecraft.world.level.gamerules.*;
 import java.util.function.ToIntFunction;
 
 import static net.acoyt.acornlib.api.util.MiscUtils.formatString;
+
+//? if > 26.3 {
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
+//? } else {
+/*import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+*///? }
 //? }
 
 /**
@@ -32,11 +36,8 @@ public class GameRuleRegistrant extends RegistrantBase<GameRule<?>> {
     }
 
     public GameRule<Boolean> registerBooleanRule(String name, GameRuleCategory category, boolean defaultValue) {
-        //? if > 26.3 {
+        //~ if > 26.3 'BoolArgumentType.bool()' -> 'BooleanArgument.INSTANCE'
         return register(name, category, GameRuleType.BOOL, BooleanArgument.INSTANCE, Codec.BOOL, defaultValue, FeatureFlagSet.of(), GameRuleTypeVisitor::visitBoolean, value -> value ? 1 : 0);
-        //? } else {
-//        return register(name, category, GameRuleType.INT, IntegerArgumentType.integer(minValue, maxValue), Codec.intRange(minValue, maxValue), defaultValue, requiredFeatures, GameRuleTypeVisitor::visitInteger, value -> value);
-        //? }
     }
 
     public GameRule<Integer> registerIntRule(String name, GameRuleCategory category, int defaultValue, int minValue) {
@@ -48,11 +49,8 @@ public class GameRuleRegistrant extends RegistrantBase<GameRule<?>> {
     }
 
     public GameRule<Integer> registerIntRule(String name, GameRuleCategory category, int defaultValue, int minValue, int maxValue, FeatureFlagSet requiredFeatures) {
-        //? if > 26.3 {
+        //~ if > 26.3 'IntegerArgumentType.integer(minValue, maxValue)' -> 'new IntegerArgument(MinMaxBounds.Bounds.between(minValue, maxValue))'
         return register(name, category, GameRuleType.INT, new IntegerArgument(MinMaxBounds.Bounds.between(minValue, maxValue)), Codec.intRange(minValue, maxValue), defaultValue, requiredFeatures, GameRuleTypeVisitor::visitInteger, value -> value);
-        //? } else {
-//        return register(name, category, GameRuleType.INT, IntegerArgumentType.integer(minValue, maxValue), Codec.intRange(minValue, maxValue), defaultValue, requiredFeatures, GameRuleTypeVisitor::visitInteger, value -> value);
-        //? }
     }
 
     //? if > 26.3 {
@@ -60,11 +58,12 @@ public class GameRuleRegistrant extends RegistrantBase<GameRule<?>> {
         return this.register(name, new GameRule<>(category, type, argumentType, acceptor, codec, commandResultSupplier, defaultValue, requiredFeatures));
     }
     //? } else {
-//    public <T> GameRule<T> register(String name, GameRuleCategory category, GameRuleType type, ArgumentType<T> argumentType, Codec<T> codec, T defaultValue, FeatureFlagSet requiredFeatures, GameRules.VisitorCaller<T> acceptor, ToIntFunction<T> commandResultSupplier) {
-//        return this.register(name, new GameRule<>(category, type, argumentType, acceptor, codec, commandResultSupplier, defaultValue, requiredFeatures));
-//    }
-    //? }
+    /*public <T> GameRule<T> register(String name, GameRuleCategory category, GameRuleType type, ArgumentType<T> argumentType, Codec<T> codec, T defaultValue, FeatureFlagSet requiredFeatures, GameRules.VisitorCaller<T> acceptor, ToIntFunction<T> commandResultSupplier) {
+        return this.register(name, new GameRule<>(category, type, argumentType, acceptor, codec, commandResultSupplier, defaultValue, requiredFeatures));
+    }
+    *///? }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(rule -> {
             Identifier id = this.getId(rule);

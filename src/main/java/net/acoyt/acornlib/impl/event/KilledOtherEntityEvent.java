@@ -15,6 +15,7 @@ import net.minecraft.world.damagesource.DamageSource;
  */
 public class KilledOtherEntityEvent implements ServerEntityCombatEvents.AfterKilledOtherEntity {
     //? if > 1.21.8 {
+    @Override
     public void afterKilledOtherEntity(ServerLevel level, Entity entity, LivingEntity victim, DamageSource source) {
         if (entity instanceof LivingEntity living) {
             if (living.getMainHandItem().getItem() instanceof KillEffectItem killEffectItem) {
@@ -23,7 +24,8 @@ public class KilledOtherEntityEvent implements ServerEntityCombatEvents.AfterKil
         }
     }
     //? } else {
-    /*public void afterKilledOtherEntity(ServerLevel level, Entity entity, LivingEntity victim) {
+    /*@Override
+    public void afterKilledOtherEntity(ServerLevel level, Entity entity, LivingEntity victim) {
         if (entity instanceof LivingEntity living) {
             if (living.getMainHandItem().getItem() instanceof KillEffectItem killEffectItem) {
                 killEffectItem.killEntity(level, living.getMainHandItem(), living, victim);

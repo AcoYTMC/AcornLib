@@ -15,6 +15,7 @@ public class FluidRegistrant extends RegistrantBase<Fluid> {
     }
 
     @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // Fluids don't have lang
     }

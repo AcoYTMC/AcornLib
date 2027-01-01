@@ -44,6 +44,7 @@ public class AcornAdvancementGen extends FabricAdvancementProvider {
         super(output, registryLookup);
     }
 
+    @Override
     public void generateAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer) {
         //? if > 26.1.2 {
         AdvancementHolder collection = Advancement.Builder.recipeAdvancement()

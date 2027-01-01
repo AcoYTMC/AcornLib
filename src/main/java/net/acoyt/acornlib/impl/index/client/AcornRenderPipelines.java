@@ -2,15 +2,10 @@ package net.acoyt.acornlib.impl.index.client;
 
 //? if > 26.3 {
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
-//? }
-
-//? if > 26.1.2 && <= 26.3 {
+//? } else if > 26.1.2 {
 /*import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
@@ -19,6 +14,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 
 //? if > 1.21.4 && <= 26.1.2 {
 /*import com.mojang.blaze3d.pipeline.BlendFunction;
+//~ if > 26.3 'com.mojang.blaze3d.pipeline.RenderPipeline' -> 'com.mojang.renderpearl.api.pipeline.RenderPipeline'
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;

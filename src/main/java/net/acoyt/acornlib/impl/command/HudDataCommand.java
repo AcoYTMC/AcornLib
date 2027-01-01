@@ -2,12 +2,11 @@ package net.acoyt.acornlib.impl.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import net.acoyt.acornlib.impl.cca.entity.AcornData;
+import net.acoyt.acornlib.impl.util.AcornUtil;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,23 +15,32 @@ import static net.acoyt.acornlib.impl.cca.entity.AcornData.KEY;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
+//? if > 26.3 {
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.arguments.BooleanArgument;
+//?} else {
+/*import com.mojang.brigadier.arguments.BoolArgumentType;
+*///? }
+
 /**
  * @author AcoYT
  */
+//~ if > 26.3 'BoolArgumentType' -> 'BooleanArgument' {
 public class HudDataCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ignoredContext, Commands.CommandSelection ignoredSelection) {
         dispatcher.register(literal("hud_data")
+                //? if > 26.3 {
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                //? } else {
+                /*.requires(AcornUtil::hasPermissions)
+                *///? }
                 .then(argument("players", EntityArgument.players())
                         .then(literal("all")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 data.setAll(value);
                                                 context.getSource().sendSuccess(() -> Component.translatable("command.acornlib.hud_data.set", "all", String.valueOf(value)), true);
@@ -42,15 +50,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("overlays")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.overlays != value) {
                                                     data.overlays = value;
@@ -63,15 +67,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("crosshair")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.crosshair != value) {
                                                     data.crosshair = value;
@@ -84,15 +84,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("hotbar")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.hotbar != value) {
                                                     data.hotbar = value;
@@ -105,15 +101,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("armor")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.armor != value) {
                                                     data.armor = value;
@@ -126,15 +118,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("health")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.health != value) {
                                                     data.health = value;
@@ -147,15 +135,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("hunger")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.hunger != value) {
                                                     data.hunger = value;
@@ -168,15 +152,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("bubbles")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.bubbles != value) {
                                                     data.bubbles = value;
@@ -189,15 +169,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("experience")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.experience != value) {
                                                     data.experience = value;
@@ -210,15 +186,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("effects")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.effects != value) {
                                                     data.effects = value;
@@ -231,15 +203,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("bossbar")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.bossbar != value) {
                                                     data.bossbar = value;
@@ -252,15 +220,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("debugHud")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //?}
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.debugHud != value) {
                                                     data.debugHud = value;
@@ -273,15 +237,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("sidebar")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.sidebar != value) {
                                                     data.sidebar = value;
@@ -294,15 +254,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("titles")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.titles != value) {
                                                     data.titles = value;
@@ -315,15 +271,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("chat")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.chat != value) {
                                                     data.chat = value;
@@ -336,15 +288,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("players")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.players != value) {
                                                     data.players = value;
@@ -357,15 +305,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("subtitles")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.subtitles != value) {
                                                     data.subtitles = value;
@@ -378,15 +322,11 @@ public class HudDataCommand {
                                         })
                                 )
                         ).then(literal("tooltip")
-                                //? if > 26.3 {
                                 .then(argument("value", BooleanArgument.bool())
-                                //? } else {
-//                                .then(argument("value", BoolArgumentType.bool())
-                                //? }
                                         .executes(context -> {
                                             for (ServerPlayer player : EntityArgument.getPlayers(context, "players")) {
                                                 AcornData data = KEY.get(player);
-                                                boolean value = BoolArgumentType.getBool(context, "value");
+                                                boolean value = BooleanArgument.getBool(context, "value");
 
                                                 if (data.tooltip != value) {
                                                     data.tooltip = value;
@@ -403,3 +343,4 @@ public class HudDataCommand {
         );
     }
 }
+//~ }

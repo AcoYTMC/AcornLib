@@ -31,6 +31,7 @@ public record SpecialParticleData(ParticleOptions particle, Vec3 position, Vec3 
 
     public static final StreamCodec<ByteBuf, SpecialParticleData> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(CODEC.codec());
 
+    @Override
     public ParticleType<?> getType() {
         return particle.getType();
     }

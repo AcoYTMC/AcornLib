@@ -1,9 +1,10 @@
-package net.acoyt.acornlib.impl;
+package net.acoyt.acornlib.impl.client;
 
 //~ if > 1.21.11 'ParticleFactoryRegistry' -> 'ParticleProviderRegistry' {
 
 import net.acoyt.acornlib.api.event.BetterItemTooltipEvent;
 import net.acoyt.acornlib.api.particles.SpecialParticle;
+import net.acoyt.acornlib.impl.AcornLib;
 import net.acoyt.acornlib.impl.client.block.render.PlushBlockEntityRenderer;
 import net.acoyt.acornlib.impl.client.particle.SpecialSweepAttackParticle;
 import net.acoyt.acornlib.impl.client.particle.SweepAttackParticle;
@@ -57,8 +58,8 @@ public class AcornLibClient implements ClientModInitializer {
         //? if > 26.3 {
         BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, AcornBlockEntities.PLUSH, PlushBlockEntityRenderer::new);
         //? } else {
-//        BlockEntityRenderers.register(AcornBlockEntities.PLUSH, PlushBlockEntityRenderer::new);
-        //? }
+        /*BlockEntityRenderers.register(AcornBlockEntities.PLUSH, PlushBlockEntityRenderer::new);
+        *///? }
 
         ParticleProviderRegistry.getInstance().register(AcornParticles.PURPLE_SWEEP, SweepAttackParticle.Provider::new);
         ParticleProviderRegistry.getInstance().register(AcornParticles.MAGENTA_SWEEP, SweepAttackParticle.Provider::new);

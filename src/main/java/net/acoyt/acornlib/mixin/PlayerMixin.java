@@ -123,8 +123,8 @@ public abstract class PlayerMixin extends LivingEntity {
 
             if (stack.has(AcornDataComponents.SWEEP_PARTICLE)) {
                 SweepParticleComponent advHitParticle = stack.getOrDefault(AcornDataComponents.SWEEP_PARTICLE, SweepParticleComponent.DEFAULT);
-                int base = advHitParticle.baseColor();
-                int shadow = advHitParticle.shadowColor();
+                int base = advHitParticle.base();
+                int shadow = advHitParticle.shadow();
 
                 ParticleUtils.spawnSweepParticles(new SweepParticleEffect(base, shadow), player);
             }

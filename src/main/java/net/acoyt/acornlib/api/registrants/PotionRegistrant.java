@@ -17,6 +17,7 @@ public class PotionRegistrant extends RegistrantBase<Potion> {
         super(modId, BuiltInRegistries.POTION);
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(potion -> {
             Identifier id = getId(potion);

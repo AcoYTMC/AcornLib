@@ -24,6 +24,7 @@ public class BlockEntityTypeRegistrant extends RegistrantBase<BlockEntityType<?>
     }
 
     @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // BlockEntityTypes don't have lang
     }

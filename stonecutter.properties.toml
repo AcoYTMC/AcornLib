@@ -2,9 +2,9 @@
 mod.id = "acornlib"
 mod.name = "AcornLib"
 mod.group = "net.acoyt.acornlib"
-mod.version = "1.1.1"
+mod.version = "1.1.2"
 
-deps.fabric_loader = "0.19.3"
+deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19-SNAPSHOT"
 
 ["1.21.1"]
@@ -12,7 +12,7 @@ mod.mc_compat = "1.21.1"
 mod.mc_releases = ["1.21", "1.21.1"]
 mod.components = ["acornlib:data"]
 
-deps.fabric_api = "0.116.17+1.21.1"
+deps.fabric_api = "0.116.19+1.21.1"
 deps.modmenu = "11.0.5"
 deps.midnightlib = "1.10.0+1.21.1-fabric"
 deps.cca = "6.1.3"
@@ -24,20 +24,20 @@ mod.mc_compat = "1.21.11"
 mod.mc_releases = ["1.21.11"]
 mod.components = ["acornlib:data", "acornlib:happy_ghast_plush"]
 
-deps.fabric_api = "0.141.6+1.21.11"
-deps.modmenu = "17.0.1"
+deps.fabric_api = "0.141.7+1.21.11"
+deps.modmenu = "17.1.0-beta.2"
 deps.midnightlib = "1.10.0+1.21.11-fabric"
 deps.cca = "7.3.2"
 deps.trinkets_slug = "trinkets-updated"
 deps.trinkets = "3.11.0-beta.2+1.21.11"
 
-["26.1.x"]
+["26.1.2"]
 mod.mc_compat = "26.1.2"
 mod.mc_releases = ["26.1.2"]
 mod.components = ["acornlib:data", "acornlib:happy_ghast_plush"]
 
-deps.fabric_api = "0.155.3+26.1.2"
-deps.modmenu = "18.0.2"
+deps.fabric_api = "0.155.5+26.1.2"
+deps.modmenu = "18.1.0-beta.2"
 deps.midnightlib = "1.9.3+26.1-fabric"
 deps.cca = "8.0.1"
 deps.trinkets_slug = "trinkets-updated"
@@ -48,16 +48,16 @@ mod.mc_compat = "26.3"
 mod.mc_releases = ["26.3"]
 mod.components = ["acornlib:data", "acornlib:happy_ghast_plush"]
 
-deps.fabric_api = "0.163.0+26.3"
-deps.modmenu = "21.0.0"
+deps.fabric_api = "0.170.0+26.3"
+deps.modmenu = "21.0.3"
 deps.midnightlib = "1.9.3+26.3-fabric"
 deps.cca = "8.0.1"
 deps.trinkets_slug = "trinkets-updated"
 deps.trinkets = "4.2.1+26.3"
 
-["26.4"]
-mod.mc_compat = "26.4"
-mod.mc_releases = ["26.4"]
+["26.4.1"]
+mod.mc_compat = "26.4.1"
+mod.mc_releases = ["26.4.1"]
 mod.components = ["acornlib:data", "acornlib:happy_ghast_plush"]
 
 deps.fabric_api = "0.170.1+26.4.1"

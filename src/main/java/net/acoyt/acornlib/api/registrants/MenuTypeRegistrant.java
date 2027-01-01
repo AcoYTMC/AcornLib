@@ -15,6 +15,7 @@ public class MenuTypeRegistrant extends RegistrantBase<MenuType<?>> {
     }
 
     @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // ScreenHandlers don't have lang
     }

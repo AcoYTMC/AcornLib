@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
         super(block, properties);
     }
 
+    @Override
     public String getDescriptionId(ItemStack stack) {
         return this.getBlock().getDescriptionId();
     }

@@ -9,6 +9,7 @@ import net.acoyt.acornlib.impl.AcornLib;
  * @author AcoYT
  */
 public class ModMenuCompat implements ModMenuApi {
+    @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
         return parent -> MidnightConfig.getScreen(parent, AcornLib.MOD_ID);
     }

@@ -31,14 +31,8 @@ public class AcornRecipeGen extends FabricRecipeProvider {
         super(output, registriesFuture);
     }
 
-    //public RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
-    //    return new RecipeProvider(recipes, advancements) {
-    //        public void buildRecipes() {
-    //            //
-    //        }
-    //    };
-    //}
     //? if > 1.21.1 {
+    @Override
     //~ if > 26.1.2 'RecipeOutput output' -> 'BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements'
     public RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
         //~ if > 26.1.2 'registries, output' -> 'recipes, advancements'
@@ -105,7 +99,8 @@ public class AcornRecipeGen extends FabricRecipeProvider {
         };
     }
     //? } else {
-    /*public void buildRecipes(RecipeOutput exporter) {
+    /*@Override
+    public void buildRecipes(RecipeOutput exporter) {
         // Aco Plush
         stonecutterResultFromBase(exporter, RecipeCategory.DECORATIONS, ACO_PLUSH, WOOL.brown());
         stonecutterResultFromBase(exporter, RecipeCategory.DECORATIONS, ACO_PLUSH, WOOL.lightGray());
@@ -166,6 +161,7 @@ public class AcornRecipeGen extends FabricRecipeProvider {
     }
     *///? }
 
+    @Override
     public String getName() {
         return AcornLib.MOD_ID + "_recipe";
     }

@@ -20,6 +20,7 @@ public class AcornBlockTagGen extends FabricTagsProvider.BlockTagsProvider {
         super(output, registriesFuture);
     }
 
+    @Override
     public void addTags(HolderLookup.Provider registries) {
         //? if > 26.1.2 {
         this.builder(AcornBlockTags.PLUSHIES)

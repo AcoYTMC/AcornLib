@@ -20,11 +20,13 @@ public record ChangePerspectivePayload(String perspective) implements CustomPack
             ChangePerspectivePayload::new
     );
 
+    @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 
     public static class Receiver implements ServerPlayNetworking.PlayPayloadHandler<ChangePerspectivePayload> {
+        @Override
         public void receive(ChangePerspectivePayload payload, ServerPlayNetworking.Context context) {
             ServerPlayer player = context.player();
             AcornData.KEY.get(player).setStoredPerspective(payload.perspective());

@@ -15,12 +15,15 @@ public class ParticleTypeRegistrant extends RegistrantBase<ParticleType<?>> {
         super(modId, BuiltInRegistries.PARTICLE_TYPE);
     }
 
+    @Override
     public <T extends ParticleType<?>> T register(String name, T particle) {
         T entry = Registry.register(BuiltInRegistries.PARTICLE_TYPE, id(name), particle);
         this.toRegister.add(entry);
         return entry;
     }
 
+    @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // ParticleTypes don't have lang
     }

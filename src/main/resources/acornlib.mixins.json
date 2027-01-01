@@ -7,7 +7,6 @@
         "AbstractContainerMenuMixin",
         "EffectCommandsMixin",
         "ExecuteCommandMixin",
-        "FabricLanguageProviderMixin",
         "GameRuleCommandMixin",
         "InventoryMixin",
         "ItemEntityMixin",

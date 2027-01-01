@@ -1,3 +1,8 @@
-- Re-added Trinkets compat, utilizing [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by PatBox in versions above 1.21.1!
-- Added `StatRegistrant`
-- Made `TagBuilder`'s `registerLang` method use `FabricTagKey#getTranslationKey`, rather than just assembling the String :sob:
+- Updated to support 26.4.1 (thank you TheEnderCore!!)
+- Reformatted codebase to include @Override annotations
+- Renamed several classes to fit mojang mappings (eg. `AcornItemSettings` -> `AcornItemProperties`)
+- Moved `AcornLibClient` from `impl` package to `impl.client`
+- Recoded `AcornLibCommand` to be more clean
+- Lowered the volume of the plush sounds
+- Fixed `CustomKillSourceItem` and `LivingEntityMixin`
+- Updated Fabric Loader

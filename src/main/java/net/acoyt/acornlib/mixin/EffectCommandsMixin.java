@@ -64,14 +64,14 @@ public abstract class EffectCommandsMixin {
                 });
     }
     //?} else {
-//    private static void acornlib$clearWithCommands(CommandSourceStack source, Collection<? extends Entity> entities, Holder<MobEffect> effectHolder, CallbackInfoReturnable<Integer> cir) {
-//        for (Entity entity : entities) {
-//            if (entity instanceof LivingEntity living) {
-//                if (effectHolder.value() instanceof UnclearableEffect) {
-//                    living.removeEffect(effectHolder);
-//                }
-//            }
-//        }
-//    }
-    //?}
+    /*private static void acornlib$clearWithCommands(CommandSourceStack source, Collection<? extends Entity> entities, Holder<MobEffect> effectHolder, CallbackInfoReturnable<Integer> cir) {
+        for (Entity entity : entities) {
+            if (entity instanceof LivingEntity living) {
+                if (effectHolder.value() instanceof UnclearableEffect) {
+                    living.removeEffect(effectHolder);
+                }
+            }
+        }
+    }
+    *///?}
 }

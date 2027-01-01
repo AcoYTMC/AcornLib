@@ -17,6 +17,7 @@ public class CreativeModeTabRegistrant extends RegistrantBase<CreativeModeTab> {
         super(modId, BuiltInRegistries.CREATIVE_MODE_TAB);
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(group -> {
             Identifier id = getId(group).withPath(st -> "itemGroup." + st);

@@ -1,17 +1,16 @@
 plugins {
-    id("dev.kikugie.stonecutter")
     id("com.modrinth.minotaur") version "2.+" apply false
 }
 
-stonecutter active "26.4"
+stonecutter active "26.4.1"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {
-    swaps["mod_id"] = "\"${property("mod.id")}\";"
-    swaps["mod_version"] = "\"${property("mod.version")}\";"
-    swaps["minecraft"] = "\"${node.metadata.version}\";"
-    constants["release"] = property("mod.id") != "template"
-    dependencies["fapi"] = node.project.property("deps.fabric_api") as String
+    swaps["mod_id"] = "\"${properties["mod.id"]}\";"
+    swaps["mod_version"] = "\"${properties["mod.version"]}\";"
+    swaps["minecraft"] = "\"${current.version}\";"
+    constants["release"] = properties["mod.id"] != "template"
+    targets["fapi"] = properties["deps.fabric_api"]
 
     replacements {
         string(current.parsed >= "1.21.11") {
@@ -42,8 +41,6 @@ stonecutter parameters {
             replace("GREEN_WOOL", "WOOL.green()")
             replace("RED_WOOL", "WOOL.red()")
             replace("BLACK_WOOL", "WOOL.black()")
-
-            replace("com.mojang.blaze3d.pipeline.RenderPipeline", "com.mojang.renderpearl.api.pipeline.RenderPipeline")
         }
     }
 }

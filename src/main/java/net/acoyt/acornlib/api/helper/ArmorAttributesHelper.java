@@ -44,6 +44,7 @@ public class ArmorAttributesHelper {
     }
 
     public static class Event implements DefaultItemComponentEvents.ModifyCallback {
+        @Override
         public void modify(DefaultItemComponentEvents.ModifyContext context) {
             context.modify(
                     item -> item.getDefaultInstance().has(DataComponents.EQUIPPABLE)

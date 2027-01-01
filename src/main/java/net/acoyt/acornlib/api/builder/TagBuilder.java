@@ -38,6 +38,7 @@ public class TagBuilder<T> implements IdContained {
         });
     }
 
+    @Override
     public String getModId() {
         return this.modId;
     }

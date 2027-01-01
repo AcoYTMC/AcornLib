@@ -37,6 +37,7 @@ public abstract class RegistrantBase<T> implements IdContained, Iterable<T> {
 
     public abstract void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder);
 
+    @Override
     public String getModId() {
         return this.modId;
     }
@@ -45,6 +46,7 @@ public abstract class RegistrantBase<T> implements IdContained, Iterable<T> {
         return this.registry.getKey(object);
     }
 
+    @Override
     public @NotNull Iterator<T> iterator() {
         return toRegister.iterator();
     }

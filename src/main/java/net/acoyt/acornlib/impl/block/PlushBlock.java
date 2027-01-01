@@ -4,11 +4,8 @@ package net.acoyt.acornlib.impl.block;
 /*import com.mojang.serialization.MapCodec;
 *///? }
 
-import net.acoyt.acornlib.impl.index.AcornBlocks;
 import net.acoyt.acornlib.impl.index.AcornCriteria;
 import net.acoyt.acornlib.impl.util.PlushUtils;
-import net.acoyt.acornlib.impl.util.interfaces.LangDiffering;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -40,12 +37,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
-
 /**
  * @author AcoYT
  */
-public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, LangDiffering<Block> {
+public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = box(3.0F, 0.0F, 3.0F, 13.0F, 15.0F, 13.0F);
@@ -58,11 +53,13 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     //? if <= 26.1.2 {
     /*private static final MapCodec<PlushBlock> CODEC = simpleCodec(PlushBlock::new);
 
+    @Override
     public MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
     *///? }
 
+    @Override
     public RenderShape getRenderShape(BlockState blockState) {
         return RenderShape.INVISIBLE;
     }
@@ -73,6 +70,7 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         }
     }
 
+    @Override
     public void attack(BlockState state, Level level, BlockPos pos, Player player) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PlushBlockEntity plush) {
             plush.addSquish(24);
@@ -80,6 +78,7 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     }
 
     //? if > 26.1.2 {
+    @Override
     public void spawnDestroyByEntityParticles(Level level, @Nullable Entity entity, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof PlushBlockEntity plush && entity instanceof Player player) {
             triggerHonk(player);
@@ -90,7 +89,8 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         super.spawnDestroyByEntityParticles(level, entity, pos, state);
     }
     //? } else {
-    /*public void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+    /*@Override
+    public void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof PlushBlockEntity plush) {
             triggerHonk(player);
             level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), PlushUtils.getPlushSound(state), SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -101,6 +101,7 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     }
     *///? }
 
+    @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PlushBlockEntity plush) {
             triggerHonk(player);
@@ -111,6 +112,7 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         return InteractionResult.SUCCESS;
     }
 
+    @Override
     public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
         BlockPos pos = hit.getBlockPos();
         level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), PlushUtils.getPlushSound(state), SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -121,15 +123,18 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         if (level.getBlockEntity(hit.getBlockPos()) instanceof PlushBlockEntity plush) plush.addSquish(1);
     }
 
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
+    @Override
     public boolean useShapeForLightOcclusion(BlockState state) {
         return true;
     }
 
     @Nullable
+    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level ignoredLevel, BlockState ignoredState, BlockEntityType<T> type) {
         return (level, pos, state, entity) -> {
             if (entity instanceof PlushBlockEntity plushBlock) {
@@ -139,27 +144,33 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     }
 
     @Nullable
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new PlushBlockEntity(pos, state);
     }
 
+    @Override
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext ctx) {
         FluidState fluidState = ctx.getLevel().getFluidState(ctx.getClickedPos());
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(WATERLOGGED, fluidState.is(Fluids.WATER));
     }
 
+    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
+    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
+    @Override
     public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, WATERLOGGED);
     }
 
+    @Override
     public FluidState getFluidState(BlockState state) {
         //? if < 26.4 {
         /*return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
@@ -169,6 +180,7 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     }
 
     //? if > 26.1.2 {
+    @Override
     public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
             ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
@@ -176,27 +188,28 @@ public class PlushBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
 
         return state;
     }
-    //? } else {
-    /*public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    //? } else if > 26.1.2 || = 1.21.1 {
+    /*@Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
         return state;
     }
+    *///? } else {
+    /*@Override
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+
+        return state;
+    }
     *///? }
 
+    @Override
     public MutableComponent getName() {
         return Component.translatable("block.acornlib.aco_plush").withStyle(super.getName().getStyle());
-    }
-
-    public Optional<String> getDifferedKey(Block block) {
-        //? if > 26.1.2 {
-        return Optional.empty();
-        //? } else {
-        /*return block == AcornBlocks.CLOWN_ACO_PLUSH || block == AcornBlocks.FESTIVE_ACO_PLUSH
-                ? Optional.of("block.acornlib.aco_plush")
-                : Optional.empty();
-        *///? }
     }
 }

@@ -36,6 +36,7 @@ public class EnchantmentEffectRegistrant extends RegistrantBase<DataComponentTyp
     }
 
     @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // ComponentTypes don't have lang
     }

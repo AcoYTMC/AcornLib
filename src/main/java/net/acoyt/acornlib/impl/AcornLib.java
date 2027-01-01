@@ -51,11 +51,11 @@ public class AcornLib implements ModInitializer {
     public static final boolean isMidnightLibLoaded = FabricLoader.getInstance().isModLoaded("midnightlib");
     public static final SupporterUtils supporters = new SupporterUtils();
 
-    public static final String MOD_ID = /*$ mod_id*/ "acornlib";
+    public static final String MOD_ID = /*$ mod_id*/"acornlib";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final String VERSION = /*$ mod_version*/ "1.1.1";
-    public static final String MINECRAFT = /*$ minecraft*/ "26.4";
+    public static final String VERSION = /*$ mod_version*/"1.1.1";
+    public static final String MINECRAFT = /*$ minecraft*/"26.4.1";
 
     public static boolean isSupporter(Player player) {
         return isSupporter(player.getUUID());
@@ -71,6 +71,10 @@ public class AcornLib implements ModInitializer {
 
     public static boolean isBlacklisted(UUID uuid) {
         return supporters.isBlacklisted(uuid);
+    }
+
+    public static boolean isDev() {
+        return FabricLoader.getInstance().isDevelopmentEnvironment();
     }
 
     public void onInitialize() {

@@ -20,11 +20,13 @@ public record CustomParticlePayload(SpecialParticleData particleData) implements
             CustomParticlePayload::new
     );
 
+    @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 
     public static class Receiver implements ClientPlayNetworking.PlayPayloadHandler<CustomParticlePayload> {
+        @Override
         public void receive(CustomParticlePayload payload, ClientPlayNetworking.Context context) {
             Minecraft minecraft = context.client();
             if (minecraft.level == null) return;

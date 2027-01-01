@@ -20,6 +20,7 @@ public class AcornItemTagGen extends FabricTagsProvider.ItemTagsProvider {
         super(output, completableFuture);
     }
 
+    @Override
     public void addTags(HolderLookup.Provider registries) {
         //? if > 26.1.2 {
         this.builder(AcornItemTags.PLUSHIES)

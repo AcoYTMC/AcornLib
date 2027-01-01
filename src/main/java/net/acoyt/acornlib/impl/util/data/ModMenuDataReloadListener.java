@@ -40,15 +40,18 @@ public class ModMenuDataReloadListener extends SimpleJsonResourceReloadListener<
         super(ALib.ModMenuData.CODEC, FileToIdConverter.json(PATH));
     }
 
+    @Override
     public void apply(Map<Identifier, ALib.ModMenuData> preparations, ResourceManager manager, ProfilerFiller profiler) {
         DATA_MAP.clear();
         DATA_MAP.putAll(preparations);
     }
     //? } else {
-    /*public Identifier getFabricId() {
+    /*@Override
+    public Identifier getFabricId() {
         return AcornLib.id(PATH);
     }
 
+    @Override
     public void onResourceManagerReload(ResourceManager manager) {
         DATA_MAP.clear();
 

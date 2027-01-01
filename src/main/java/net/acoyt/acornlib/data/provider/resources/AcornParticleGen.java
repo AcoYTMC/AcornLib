@@ -75,6 +75,7 @@ public class AcornParticleGen implements DataProvider {
         return textures;
     }
 
+    @Override
     public CompletableFuture<?> run(CachedOutput writer) {
         List<CompletableFuture<?>> futures = new ArrayList<>();
         Map<Identifier, List<Identifier>> map = new Object2ObjectOpenHashMap<>();
@@ -94,6 +95,7 @@ public class AcornParticleGen implements DataProvider {
         return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
     }
 
+    @Override
     public String getName() {
         return "Particle";
     }

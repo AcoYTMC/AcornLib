@@ -30,9 +30,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 //? if > 1.21.10 < 26.4 {
-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+/*//~ if <= 26.1.2 'com.mojang.renderpearl.api.pipeline.RenderPipeline' -> 'com.mojang.blaze3d.pipeline.RenderPipeline'
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
-*///? } else {
+*///? } else if > 1.21.1 {
 import net.minecraft.client.gui.GuiPipeline;
 //? }
 

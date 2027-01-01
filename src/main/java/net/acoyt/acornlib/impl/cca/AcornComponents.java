@@ -15,6 +15,7 @@ import net.minecraft.world.entity.animal.happyghast.HappyGhast;
  * @author AcoYT
  */
 public class AcornComponents implements EntityComponentInitializer {
+    @Override
     public void registerEntityComponentFactories(EntityComponentFactoryRegistry registry) {
         registry.beginRegistration(Player.class, AcornData.KEY).respawnStrategy(RespawnCopyStrategy.ALWAYS_COPY).end(AcornData::new);
         //? if > 1.21.5 {

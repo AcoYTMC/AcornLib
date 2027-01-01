@@ -29,16 +29,19 @@ public class ModelLayerLocationBuilder extends SpecifiedBuilder<ModelLayerLocati
         super(modId);
     }
 
+    @Override
     public Function<Identifier, ModelLayerLocation> applyFunction() {
         return id -> new ModelLayerLocation(id, "main");
     }
 
     //? if > 1.21.11 {
+    @Override
     public BiConsumer<ModelLayerLocation, TexturedLayerDefinitionProvider> endFunction() {
         return ModelLayerRegistry::registerModelLayer;
     }
     //? } else {
-    /*public BiConsumer<ModelLayerLocation, EntityModelLayerRegistry.TexturedModelDataProvider> endFunction() {
+    /*@Override
+    public BiConsumer<ModelLayerLocation, EntityModelLayerRegistry.TexturedModelDataProvider> endFunction() {
         return EntityModelLayerRegistry::registerModelLayer;
     }
     *///? }

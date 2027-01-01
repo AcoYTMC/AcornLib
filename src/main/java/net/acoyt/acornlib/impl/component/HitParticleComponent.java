@@ -15,8 +15,8 @@ public record HitParticleComponent(ParticleOptions particle, int count) {
     public static final HitParticleComponent DEFAULT = new HitParticleComponent(ParticleTypes.SWEEP_ATTACK, 1);
 
     public static final Codec<HitParticleComponent> CODEC = RecordCodecBuilder.create(builder -> builder.group(
-            ParticleTypes.CODEC.fieldOf("particle").forGetter(HitParticleComponent::particle),
-            Codec.INT.fieldOf("count").forGetter(HitParticleComponent::count)
+            ParticleTypes.CODEC.optionalFieldOf("particle", DEFAULT.particle).forGetter(HitParticleComponent::particle),
+            Codec.INT.optionalFieldOf("count", DEFAULT.count).forGetter(HitParticleComponent::count)
     ).apply(builder, HitParticleComponent::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, HitParticleComponent> PACKET_CODEC = StreamCodec.composite(

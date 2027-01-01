@@ -31,6 +31,7 @@ public class HappyGhastPlushLayer<M extends HappyGhastModel> extends RenderLayer
         this.itemModelManager = Minecraft.getInstance().getItemModelResolver();
     }
 
+    @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, HappyGhastRenderState state, float yRot, float xRot) {
         HappyGhastRenderStateAddon addon = HappyGhastRenderStateAddon.get(state);
         ItemStack plushStack = addon.plushStack;

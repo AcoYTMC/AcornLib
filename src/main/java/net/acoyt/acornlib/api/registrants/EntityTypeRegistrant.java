@@ -30,6 +30,7 @@ public class EntityTypeRegistrant extends RegistrantBase<EntityType<?>> {
         return register(name, entityType);
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(entityType -> {
             Identifier id = getId(entityType);

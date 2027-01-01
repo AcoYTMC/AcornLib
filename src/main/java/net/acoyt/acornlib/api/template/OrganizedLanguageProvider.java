@@ -19,6 +19,7 @@ public abstract class OrganizedLanguageProvider extends FabricLanguageProvider {
         super(output, languageCode, registryLookup);
     }
 
+    @Override
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder builder) {
         this.generateAdvancements(provider, builder);
         this.generateBlocks(provider, builder);

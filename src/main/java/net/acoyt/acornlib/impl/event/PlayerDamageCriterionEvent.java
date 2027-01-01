@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
  * @author AcoYT
  */
 public class PlayerDamageCriterionEvent implements ServerLivingEntityEvents.AfterDamage {
+    @Override
     public void afterDamage(LivingEntity living, DamageSource source, float baseDamageTaken, float damageTaken, boolean blocked) {
         if (living instanceof ServerPlayer player) {
             AcornCriteria.PLAYER_DAMAGE.trigger(player);

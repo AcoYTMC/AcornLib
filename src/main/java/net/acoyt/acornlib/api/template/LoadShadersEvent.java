@@ -27,6 +27,7 @@ public class LoadShadersEvent implements LevelRenderEvents.EndMain {
     }
 
     @SuppressWarnings("ALL")
+    @Override
     public void endMain(LevelRenderContext context) {
         Level level = ((LevelRendererAccessor) context.levelRenderer()).acornlib$getLevel();
         if (level.dimension().equals(this.levelKey)) {

@@ -24,6 +24,7 @@ public class StatRegistrant extends RegistrantBase<Identifier> {
         return location;
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(stat -> {
             builder.add(stat.toLanguageKey("stat"), MiscUtils.formatString(stat.getPath()));

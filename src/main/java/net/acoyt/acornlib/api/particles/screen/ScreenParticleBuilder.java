@@ -18,6 +18,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import org.joml.Matrix3x2fStack;
 //? } else if > 1.21.5 {
 /*import net.minecraft.client.renderer.RenderPipelines;
+//~ if <= 26.1.2 'com.mojang.renderpearl.api.pipeline.RenderPipeline' -> 'com.mojang.blaze3d.pipeline.RenderPipeline'
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import org.joml.Matrix3x2fStack;
 *///? }

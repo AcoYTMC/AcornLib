@@ -50,6 +50,7 @@ public class AcornData implements AutoSyncedComponent {
     }
 
     //? if > 1.21.1 {
+    @Override
     public void readData(ValueInput view) {
         this.storedPerspective = view.getStringOr("StoredPerspective", "FIRST_PERSON");
 
@@ -72,6 +73,7 @@ public class AcornData implements AutoSyncedComponent {
         this.tooltip = view.getBooleanOr("Tooltip", true);
     }
 
+    @Override
     public void writeData(ValueOutput view) {
         view.putString("StoredPerspective", this.storedPerspective);
 
@@ -94,7 +96,8 @@ public class AcornData implements AutoSyncedComponent {
         view.putBoolean("Tooltip", this.tooltip);
     }
     //? } else {
-    /*public void readFromNbt(CompoundTag tag, HolderLookup.Provider registries) {
+    /*@Override
+    public void readFromNbt(CompoundTag tag, HolderLookup.Provider registries) {
         this.storedPerspective = tag.getString("StoredPerspective");
 
         this.overlays = tag.getBoolean("Overlays");
@@ -116,6 +119,7 @@ public class AcornData implements AutoSyncedComponent {
         this.tooltip = tag.getBoolean("Tooltip");
     }
 
+    @Override
     public void writeToNbt(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putString("StoredPerspective", this.storedPerspective);
 

@@ -18,6 +18,7 @@ public class AcornBlockLootTableGen extends FabricBlockLootSubProvider {
         super(output, registryLookup);
     }
 
+    @Override
     public void generate() {
         //~ if > 26.1.2 ');' -> '.get());' {
         dropSelf(ACO_PLUSH.get());

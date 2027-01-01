@@ -15,22 +15,22 @@ import net.minecraft.util.ExtraCodecs;
 /**
  * @author AcoYT
  */
-public record SweepParticleComponent(int baseColor, int shadowColor) {
+public record SweepParticleComponent(int base, int shadow) {
     public static final SweepParticleComponent DEFAULT = new SweepParticleComponent(0xFFFFFFFF, 0xFFDEDEDE);
 
     public static final Codec<SweepParticleComponent> CODEC = RecordCodecBuilder.create(builder -> builder.group(
             //? if > 1.21.5 {
-            ExtraCodecs.RGB_COLOR_CODEC.fieldOf("base").forGetter(SweepParticleComponent::baseColor),
-            ExtraCodecs.RGB_COLOR_CODEC.fieldOf("shadow").forGetter(SweepParticleComponent::shadowColor)
+            ExtraCodecs.RGB_COLOR_CODEC.optionalFieldOf("base", DEFAULT.base).forGetter(SweepParticleComponent::base),
+            ExtraCodecs.RGB_COLOR_CODEC.optionalFieldOf("shadow", DEFAULT.shadow).forGetter(SweepParticleComponent::shadow)
             //? } else {
-            /*PortingUtils.RGB.fieldOf("base").forGetter(SweepParticleComponent::baseColor),
-            PortingUtils.RGB.fieldOf("shadow").forGetter(SweepParticleComponent::shadowColor)
+            /*PortingUtils.RGB.fieldOf("base").forGetter(SweepParticleComponent::base),
+            PortingUtils.RGB.fieldOf("shadow").forGetter(SweepParticleComponent::shadow)
             *///? }
     ).apply(builder, SweepParticleComponent::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SweepParticleComponent> PACKET_CODEC = StreamCodec.composite(
-            ByteBufCodecs.INT, SweepParticleComponent::baseColor,
-            ByteBufCodecs.INT, SweepParticleComponent::shadowColor,
+            ByteBufCodecs.INT, SweepParticleComponent::base,
+            ByteBufCodecs.INT, SweepParticleComponent::shadow,
             SweepParticleComponent::new
     );
 }

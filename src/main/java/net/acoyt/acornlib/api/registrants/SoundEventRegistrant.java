@@ -20,6 +20,7 @@ public class SoundEventRegistrant extends RegistrantBase<SoundEvent> {
     }
 
     @Deprecated
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         // SoundEvents don't have lang
     }

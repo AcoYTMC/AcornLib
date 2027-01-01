@@ -18,6 +18,7 @@ public class AttributeRegistrant extends RegistrantBase<Attribute> {
         super(modId, BuiltInRegistries.ATTRIBUTE);
     }
 
+    @Override
     public void registerLang(HolderLookup.Provider provider, FabricLanguageProvider.TranslationBuilder builder) {
         this.toRegister.forEach(attribute -> {
             Identifier id = getId(attribute);
